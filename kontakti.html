@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VERDE | Kontakti</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">VERDE</a>
+    <nav class="site-nav" aria-label="Menuja kryesore">
+      <a href="index.html">Ballina</a>
+      <a href="katalogu.html">Katalogu</a>
+      <a class="active" href="kontakti.html" aria-current="page">Kontakti</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-intro">
+      <p class="eyebrow">Kontakti</p>
+      <h1>Na shkruaj <em>ngadalë</em>.</h1>
+      <p>Plotëso formularin me pyetjen tënde. Të gjitha fushat janë të detyrueshme.</p>
+    </section>
+
+    <section class="contact">
+      <h2>Formulari i kontaktit</h2>
+
+      <form id="contact-form" action="#" method="post">
+        <div class="field">
+          <label for="name">Emri</label>
+          <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" required>
+          <p class="error" id="name-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="topic">Arsyeja e kontaktit</label>
+          <select id="topic" name="topic" required>
+            <option value="">Zgjidh një arsye</option>
+            <option value="Pyetje për produktin">Pyetje për produktin</option>
+            <option value="Madhësitë">Madhësitë</option>
+            <option value="Kthimi ose ndërrimi">Kthimi ose ndërrimi</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Mesazhi</label>
+          <textarea id="message" name="message" rows="5" aria-describedby="message-error" required></textarea>
+          <p class="error" id="message-error" role="alert"></p>
+        </div>
+
+        <button type="submit" class="btn">Dërgo</button>
+      </form>
+
+      <div id="confirmation" class="message" role="status" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="logo">VERDE</p>
+    <p>Projekt studentor, Programimi në WWW 2026. Biznesi është imagjinar.</p>
+  </footer>
+
+</body>
+</html>

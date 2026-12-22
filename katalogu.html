@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VERDE | Katalogu</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">VERDE</a>
+    <nav class="site-nav" aria-label="Menuja kryesore">
+      <a href="index.html">Ballina</a>
+      <a class="active" href="katalogu.html" aria-current="page">Katalogu</a>
+      <a href="kontakti.html">Kontakti</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-intro">
+      <p class="eyebrow">Katalogu</p>
+      <h1>Pak gjëra, të zgjedhura me <em>kujdes</em>.</h1>
+      <p>Kërko një copë sipas titullit ose ruaj ato që të pëlqejnë te të preferuarat.</p>
+    </section>
+
+    <section>
+      <h2>Koleksioni</h2>
+
+      <div class="toolbar">
+        <div class="field search-field">
+          <label for="search">Kërko sipas titullit</label>
+          <input type="search" id="search" name="search" placeholder="p.sh. çanta">
+        </div>
+        <button type="button" class="btn btn-outline" id="show-all">Shfaq të gjitha</button>
+        <a class="fav-link" href="#favorites">Të preferuarat (<span id="fav-count">0</span>)</a>
+      </div>
+
+      <p id="no-results" class="message" role="status" hidden>Nuk u gjet asnjë produkt me këtë titull. Provo një fjalë tjetër ose shfaqi të gjitha.</p>
+
+      <div class="cards">
+        <article class="card">
+          <img src="images/xhaketa-pylli.jpg" alt="Xhaketë leshi e gjelbër me kopsa të arta">
+          <p class="category">Veshje</p>
+          <h3>Xhaketa Pylli</h3>
+          <p>Xhaketë leshi me jakë të ngritur dhe kopsa të arta, për ditët e freskëta.</p>
+          <p class="price">210 €</p>
+          <button type="button" class="btn btn-outline fav-btn">Shto te të preferuarat</button>
+        </article>
+
+        <article class="card">
+          <img src="images/kostumi-argjila.jpg" alt="Grua me xhaketë dhe fund në ngjyrë terrakote">
+          <p class="category">Veshje</p>
+          <h3>Kostumi Argjila</h3>
+          <p>Xhaketë me rrip dhe fund me pala në ngjyrën e argjilës së pjekur.</p>
+          <p class="price">240 €</p>
+          <button type="button" class="btn btn-outline fav-btn">Shto te të preferuarat</button>
+        </article>
+
+        <article class="card">
+          <img src="images/kardigani-rera.jpg" alt="Kardigan i gjatë bezhë me rrip dhe dy xhepa">
+          <p class="category">Trikotazh</p>
+          <h3>Kardigani Rëra</h3>
+          <p>Kardigan i gjatë i thurur, me rrip në bel dhe dy xhepa të thellë.</p>
+          <p class="price">145 €</p>
+          <button type="button" class="btn btn-outline fav-btn">Shto te të preferuarat</button>
+        </article>
+
+        <article class="card">
+          <img src="images/canta-hije.jpg" alt="Çantë dore prej lëkure në të gjelbër të errët">
+          <p class="category">Aksesorë</p>
+          <h3>Çanta Hije</h3>
+          <p>Çantë dore prej lëkure në të gjelbër të errët, mjaft e madhe për një libër.</p>
+          <p class="price">190 €</p>
+          <button type="button" class="btn btn-outline fav-btn">Shto te të preferuarat</button>
+        </article>
+
+        <article class="card">
+          <img src="images/seti-livadhi.jpg" alt="Byzylykë të endur dhe vathë me gurë të gjelbër mbi pëlhurë liri">
+          <p class="category">Bizhuteri</p>
+          <h3>Seti Livadhi</h3>
+          <p>Byzylykë të endur në tone natyrale, të shoqëruar me një palë vathë.</p>
+          <p class="price">76 €</p>
+          <button type="button" class="btn btn-outline fav-btn">Shto te të preferuarat</button>
+        </article>
+
+        <article class="card">
+          <img src="images/varesja-gur.jpg" alt="Varëse me zinxhir të artë dhe gurë të gjelbër">
+          <p class="category">Bizhuteri</p>
+          <h3>Varësja Gur i Gjelbër</h3>
+          <p>Zinxhir i hollë në ngjyrë ari me një rresht gurësh të gjelbër.</p>
+          <p class="price">54 €</p>
+          <button type="button" class="btn btn-outline fav-btn">Shto te të preferuarat</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="favorites" id="favorites">
+      <h2>Të preferuarat e mia</h2>
+      <p id="fav-empty">Ende nuk ke shtuar asnjë produkt.</p>
+      <ul id="fav-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="logo">VERDE</p>
+    <p>Projekt studentor, Programimi në WWW 2026. Biznesi është imagjinar.</p>
+  </footer>
+
+</body>
+</html>
