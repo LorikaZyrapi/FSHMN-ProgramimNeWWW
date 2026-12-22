@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VERDE | Shop</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+  <script src="js/shop.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main menu">
+      <a href="index.html">Home</a>
+      <a href="shop.html" class="active" aria-current="page">Shop</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="logo" href="index.html">VERDE</a>
+    <div class="site-tools">
+      <a href="login.html" id="profile-link">Login</a>
+      <a href="profile.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>
+        <span class="visually-hidden">Wishlist</span>
+        <span id="wishlist-count">0</span>
+      </a>
+      <a href="cart.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
+        <span class="visually-hidden">Cart</span>
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro">
+      <p class="eyebrow">The inventory</p>
+      <h1>Few things, counted <em>carefully</em>.</h1>
+      <p>Tap the heart to keep a piece in your profile.</p>
+    </section>
+
+    <section class="wrap">
+      <h2 class="visually-hidden">Products</h2>
+
+      <div class="toolbar">
+        <div class="field">
+          <label for="search">Search by title</label>
+          <input type="search" id="search" name="search" placeholder="e.g. jacket">
+        </div>
+        <button type="button" class="btn btn-outline" id="show-all">Show all</button>
+      </div>
+
+      <p id="no-results" class="message" role="status" hidden>No pieces match this title. Try another word or show all.</p>
+
+      <div class="cards">
+        <article class="card" id="verdant-jacket" data-price="210">
+          <div class="arch">
+            <img src="images/verdant-jacket.jpg" alt="Green wool jacket with gold buttons">
+            <button type="button" class="wish-btn" aria-label="Wishlist: Verdant Jacket" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>
+            </button>
+          </div>
+          <p class="category">Outerwear</p>
+          <h3>Verdant Jacket</h3>
+          <p>Wool jacket with a raised collar, made for cool days.</p>
+          <p class="price">€210</p>
+          <button type="button" class="btn btn-outline cart-btn">Add to cart</button>
+        </article>
+
+        <article class="card" id="clay-suit" data-price="240">
+          <div class="arch">
+            <img src="images/clay-suit.jpg" alt="Woman wearing a terracotta jacket and pleated skirt">
+            <button type="button" class="wish-btn" aria-label="Wishlist: Clay Suit" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>
+            </button>
+          </div>
+          <p class="category">Outerwear</p>
+          <h3>Clay Suit</h3>
+          <p>Belted jacket and pleated skirt in the color of baked clay.</p>
+          <p class="price">€240</p>
+          <button type="button" class="btn btn-outline cart-btn">Add to cart</button>
+        </article>
+
+        <article class="card" id="sand-robe" data-price="145">
+          <div class="arch">
+            <img src="images/sand-robe.jpg" alt="Long beige knitted robe with a belt and two pockets">
+            <button type="button" class="wish-btn" aria-label="Wishlist: Sand Robe" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>
+            </button>
+          </div>
+          <p class="category">Knitwear</p>
+          <h3>Sand Robe</h3>
+          <p>Long knitted robe with a belt and two deep pockets.</p>
+          <p class="price">€145</p>
+          <button type="button" class="btn btn-outline cart-btn">Add to cart</button>
+        </article>
+
+        <article class="card" id="forest-bag" data-price="190">
+          <div class="arch">
+            <img src="images/forest-bag.jpg" alt="Dark green leather handbag">
+            <button type="button" class="wish-btn" aria-label="Wishlist: Forest Bag" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>
+            </button>
+          </div>
+          <p class="category">Leather</p>
+          <h3>Forest Bag</h3>
+          <p>Leather handbag with room for a book and a scarf.</p>
+          <p class="price">€190</p>
+          <button type="button" class="btn btn-outline cart-btn">Add to cart</button>
+        </article>
+
+        <article class="card" id="oak-fay-set" data-price="76">
+          <div class="arch">
+            <img src="images/oak-fay-set.jpg" alt="Woven bracelets and earrings with green stones on linen">
+            <button type="button" class="wish-btn" aria-label="Wishlist: Oak Fay Set" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>
+            </button>
+          </div>
+          <p class="category">Jewellery</p>
+          <h3>Oak Fay Set</h3>
+          <p>Woven bracelets with a matching pair of earrings.</p>
+          <p class="price">€76</p>
+          <button type="button" class="btn btn-outline cart-btn">Add to cart</button>
+        </article>
+
+        <article class="card" id="green-stone-pendant" data-price="54">
+          <div class="arch">
+            <img src="images/green-stone-pendant.jpg" alt="Gold chain pendant with a row of green stones">
+            <button type="button" class="wish-btn" aria-label="Wishlist: Green Stone Pendant" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>
+            </button>
+          </div>
+          <p class="category">Jewellery</p>
+          <h3>Green Stone Pendant</h3>
+          <p>Fine chain with a row of raw green stones.</p>
+          <p class="price">€54</p>
+          <button type="button" class="btn btn-outline cart-btn">Add to cart</button>
+        </article>
+      </div>
+    </section>
+
+    <p id="notice" class="notice" role="status" hidden></p>
+  </main>
+
+  <footer class="site-footer">
+    <p class="logo">VERDE</p>
+    <p class="foot-links">
+      <a href="shop.html">Shop</a>
+      <a href="profile.html">Profile</a>
+      <a href="cart.html">Cart</a>
+      <a href="contact.html">Contact</a>
+    </p>
+    <p>Student project, Programimi në WWW 2026. The shop is imaginary and nothing is sold.</p>
+  </footer>
+
+</body>
+</html>

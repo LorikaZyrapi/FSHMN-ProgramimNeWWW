@@ -1,12 +1,12 @@
-// Funksionet e përbashkëta. Ky skedar ngarkohet i pari në çdo faqe.
-// Të dhënat ruhen vetëm në shfletues, me localStorage.
+// Shared functions. This file is loaded first on every page.
+// Data is saved only in the browser, with localStorage.
 
 const MAX_QUANTITY = 10;
 
 
-// ---------- Ruajtja ----------
+// ---------- Saving data ----------
 
-// Lexon një vlerë. Nëse nuk ekziston, kthen "fallback".
+// Reads a value. If it doesn't exist, returns "fallback".
 function loadData(key, fallback) {
   try {
     const text = localStorage.getItem(key);
@@ -20,20 +20,20 @@ function saveData(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch (error) {
-    console.warn("Shfletuesi nuk e lejon ruajtjen.", error);
+    console.warn("The browser doesn't allow saving.", error);
   }
   updateHeader();
 }
 
-function getUser() { return loadData("verde-user", null); }
-function getFavorites() { return loadData("verde-favorites", []); }
-function getCart() { return loadData("verde-cart", []); }
+function getUser() { return loadData("verde-account", null); }
+function getWishlist() { return loadData("verde-wishlist", []); }
+function getCart() { return loadData("verde-basket", []); }
 
 
-// ---------- Header-i ----------
+// ---------- Header ----------
 
 function updateHeader() {
-  document.getElementById("fav-count").textContent = getFavorites().length;
+  document.getElementById("wishlist-count").textContent = getWishlist().length;
 
   let count = 0;
   getCart().forEach(function (item) {
@@ -42,30 +42,31 @@ function updateHeader() {
   document.getElementById("cart-count").textContent = count;
 
   if (getUser() !== null) {
-    document.getElementById("profile-link").href = "profili.html";
-    document.getElementById("profile-text").textContent = "Profili";
+    const profileLink = document.getElementById("profile-link");
+    profileLink.href = "profile.html";
+    profileLink.textContent = "Profile";
   }
 }
 
 
-// ---------- Të preferuarat dhe shporta ----------
-// Një produkt ka këtë formë: { title, price, image }
+// ---------- Wishlist and cart ----------
+// A product looks like this: { title, price, image }
 
-// Shton produktin nëse mungon, e heq nëse është tashmë në listë.
-function toggleFavorite(product) {
-  let favorites = getFavorites();
-  const exists = favorites.some(function (item) {
+// Adds the product if it's missing, removes it if it's already saved.
+function toggleWishlist(product) {
+  let wishlist = getWishlist();
+  const exists = wishlist.some(function (item) {
     return item.title === product.title;
   });
 
   if (exists) {
-    favorites = favorites.filter(function (item) {
+    wishlist = wishlist.filter(function (item) {
       return item.title !== product.title;
     });
   } else {
-    favorites.push(product);
+    wishlist.push(product);
   }
-  saveData("verde-favorites", favorites);
+  saveData("verde-wishlist", wishlist);
 }
 
 function addToCart(product) {
@@ -79,12 +80,12 @@ function addToCart(product) {
   } else if (existing.quantity < MAX_QUANTITY) {
     existing.quantity++;
   } else {
-    showNotice("Mund të shtosh më së shumti " + MAX_QUANTITY + " copë: " + product.title + ".");
+    showNotice("You can add up to " + MAX_QUANTITY + " of each piece.");
     return;
   }
 
-  saveData("verde-cart", cart);
-  showNotice("U shtua në shportë: " + product.title + ".");
+  saveData("verde-basket", cart);
+  showNotice(product.title + " was added to your cart.");
 }
 
 function getTotal(cart) {
@@ -96,11 +97,11 @@ function getTotal(cart) {
 }
 
 
-// ---------- Ndihmës për faqen ----------
+// ---------- Page helpers ----------
 
 let noticeTimer;
 
-// Shfaq një njoftim të shkurtër në fund të ekranit.
+// Shows a short notice at the bottom of the screen.
 function showNotice(text) {
   const notice = document.getElementById("notice");
   notice.textContent = text;
@@ -117,7 +118,7 @@ function makeElement(tag, text) {
   return element;
 }
 
-// "label" lexohet nga lexuesit e ekranit, p.sh. "Hiqe Çanta Hije".
+// "label" is what screen readers say, e.g. "Remove Forest Bag".
 function makeButton(text, label, onClick) {
   const button = makeElement("button", text);
   button.type = "button";
@@ -127,33 +128,33 @@ function makeButton(text, label, onClick) {
   return button;
 }
 
-// Krijon një rresht me foto, titull dhe çmim, për profilin dhe shportën.
+// Builds a row with photo, title and price, for the profile and the cart.
 function makeRow(product) {
   const row = document.createElement("li");
   const image = document.createElement("img");
   image.src = product.image;
   image.alt = "";
-  row.append(image, makeElement("h3", product.title), makeElement("p", product.price + " €"));
+  row.append(image, makeElement("h3", product.title), makeElement("p", "€" + product.price));
   return row;
 }
 
 
-// ---------- Ndihmës për formularët ----------
+// ---------- Form helpers ----------
 
-// Shfaq gabimin poshtë fushës. Teksti bosh do të thotë "nuk ka gabim".
+// Shows the error under the field. Empty text means "no error".
 function showError(input, text) {
   document.getElementById(input.id + "-error").textContent = text;
   input.classList.toggle("invalid", text !== "");
 }
 
-// Kontrollon gjatësinë pas trim(). Kthen true kur fusha është në rregull.
+// Checks the length after trim(). Returns true when the field is fine.
 function checkLength(input, min, errorText) {
   const isValid = input.value.trim().length >= min;
   showError(input, isValid ? "" : errorText);
   return isValid;
 }
 
-// E çon përdoruesin te fusha e parë me gabim.
+// Moves the user to the first field with an error.
 function focusFirstError(form) {
   form.querySelector(".invalid").focus();
 }

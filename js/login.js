@@ -1,9 +1,9 @@
-// Hyrja është demonstrim: ruhen vetëm emri dhe emaili, kurrë fjalëkalimi.
+// The login is a demonstration: only the name and email are saved, never the password.
 
 const loginForm = document.getElementById("login-form");
 
 if (getUser() !== null) {
-  location.replace("profili.html");
+  location.replace("profile.html");
 }
 
 loginForm.addEventListener("submit", function (event) {
@@ -12,17 +12,17 @@ loginForm.addEventListener("submit", function (event) {
   const nameInput = document.getElementById("name");
   const passwordInput = document.getElementById("password");
 
-  const nameOk = checkLength(nameInput, 3, "Emri duhet të ketë të paktën 3 karaktere.");
-  const passwordOk = checkLength(passwordInput, 6, "Fjalëkalimi duhet të ketë të paktën 6 karaktere.");
+  const nameOk = checkLength(nameInput, 3, "The name must have at least 3 characters.");
+  const passwordOk = checkLength(passwordInput, 6, "The password must have at least 6 characters.");
 
   if (!nameOk || !passwordOk) {
     focusFirstError(loginForm);
     return;
   }
 
-  saveData("verde-user", {
+  saveData("verde-account", {
     name: nameInput.value.trim(),
     email: document.getElementById("email").value
   });
-  location.href = "profili.html";
+  location.href = "profile.html";
 });

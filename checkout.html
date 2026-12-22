@@ -1,57 +1,54 @@
 <!DOCTYPE html>
-<html lang="sq">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VERDE | Porosia</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap">
+  <title>VERDE | Checkout</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
-  <script src="js/porosia.js" defer></script>
+  <script src="js/checkout.js" defer></script>
 </head>
 <body>
 
   <header class="site-header">
-    <a class="logo" href="index.html">VERDE</a>
-    <nav class="site-nav" aria-label="Menuja kryesore">
-      <a href="index.html">Ballina</a>
-      <a href="katalogu.html">Katalogu</a>
-      <a href="kontakti.html">Kontakti</a>
+    <nav class="site-nav" aria-label="Main menu">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="contact.html">Contact</a>
     </nav>
+    <a class="logo" href="index.html">VERDE</a>
     <div class="site-tools">
-      <a class="tool" href="hyrja.html" id="profile-link">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg>
-        <span id="profile-text">Hyr</span>
-      </a>
-      <a class="tool" href="profili.html">
+      <a href="login.html" id="profile-link">Login</a>
+      <a href="profile.html">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>
-        <span class="visually-hidden">Të preferuarat</span>
-        <span class="badge" id="fav-count">0</span>
+        <span class="visually-hidden">Wishlist</span>
+        <span id="wishlist-count">0</span>
       </a>
-      <a class="tool" href="shporta.html">
+      <a href="cart.html">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
-        <span class="visually-hidden">Shporta</span>
-        <span class="badge" id="cart-count">0</span>
+        <span class="visually-hidden">Cart</span>
+        <span id="cart-count">0</span>
       </a>
     </div>
   </header>
 
   <main>
-    <section class="wrap page-top">
-      <h1>Porosia</h1>
+    <section class="page-intro">
+      <h1>Checkout</h1>
       <div id="order-empty" class="message" hidden>
-        <p>Shporta është bosh, prandaj nuk ka çfarë të porositet.</p>
-        <a href="katalogu.html">Shko te katalogu</a>
+        <p>Your cart is empty, so there is nothing to order.</p>
+        <a href="shop.html">Go to the shop</a>
       </div>
       <div id="confirmation" class="message" role="status" tabindex="-1" hidden></div>
     </section>
 
     <section class="wrap two-columns" id="checkout">
       <div>
-        <h2>Të dhënat e dërgesës</h2>
+        <h2>Delivery details</h2>
         <form id="order-form" action="#" method="post">
         <div class="field">
-          <label for="name">Emri</label>
+          <label for="name">Name</label>
           <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" required>
           <p class="error" id="name-error" role="alert"></p>
         </div>
@@ -62,54 +59,60 @@
         </div>
 
         <div class="field">
-          <label for="phone">Telefoni</label>
+          <label for="phone">Phone</label>
           <input type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="phone-error" required>
           <p class="error" id="phone-error" role="alert"></p>
         </div>
 
         <div class="field">
-          <label for="address">Adresa</label>
+          <label for="address">Address</label>
           <input type="text" id="address" name="address" autocomplete="street-address" aria-describedby="address-error" required>
           <p class="error" id="address-error" role="alert"></p>
         </div>
 
         <div class="field">
-          <label for="city">Qyteti</label>
+          <label for="city">City</label>
           <select id="city" name="city" required>
-            <option value="">Zgjidh qytetin</option>
-            <option>Prishtinë</option>
+            <option value="">Choose a city</option>
+            <option>Prishtina</option>
             <option>Prizren</option>
-            <option>Pejë</option>
-            <option>Gjakovë</option>
+            <option>Peja</option>
+            <option>Gjakova</option>
             <option>Gjilan</option>
-            <option>Mitrovicë</option>
+            <option>Mitrovica</option>
             <option>Ferizaj</option>
           </select>
         </div>
 
         <div class="field">
-          <label for="payment">Mënyra e pagesës</label>
+          <label for="payment">Payment method</label>
           <select id="payment" name="payment" required>
-            <option value="">Zgjidh pagesën</option>
-            <option>Para në dorë</option>
-            <option>Pagesë në dyqan</option>
+            <option value="">Choose a payment method</option>
+            <option>Cash on delivery</option>
+            <option>Pay in store</option>
           </select>
         </div>
 
-          <button type="submit" class="btn">Përfundo porosinë</button>
+          <button type="submit" class="btn">Place order</button>
         </form>
       </div>
       <aside class="order-summary">
-        <h2>Përmbledhja</h2>
+        <h2>Summary</h2>
         <ul id="order-list"></ul>
-        <p class="order-total">Gjithsej <strong id="order-total"></strong></p>
+        <p class="order-total">Total <strong id="order-total"></strong></p>
       </aside>
     </section>
   </main>
 
   <footer class="site-footer">
     <p class="logo">VERDE</p>
-    <p>Projekt studentor, Programimi në WWW 2026. Dyqani është imagjinar dhe asgjë nuk shitet.</p>
+    <p class="foot-links">
+      <a href="shop.html">Shop</a>
+      <a href="profile.html">Profile</a>
+      <a href="cart.html">Cart</a>
+      <a href="contact.html">Contact</a>
+    </p>
+    <p>Student project, Programimi në WWW 2026. The shop is imaginary and nothing is sold.</p>
   </footer>
 
 </body>

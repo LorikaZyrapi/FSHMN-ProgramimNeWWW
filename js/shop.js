@@ -1,24 +1,18 @@
-// Katalogu: kërkimi, zemrat dhe butonat e shportës.
+// Shop: search, hearts and cart buttons.
 
 const cards = document.querySelectorAll(".card");
 const searchInput = document.getElementById("search");
 const noResults = document.getElementById("no-results");
 
 
-// ---------- Kërkimi sipas titullit ----------
-
-// Kthen tekstin në shkronja të vogla dhe pa ë/ç,
-// që "canta" ta gjejë edhe "Çanta".
-function simplify(text) {
-  return text.trim().toLowerCase().replaceAll("ë", "e").replaceAll("ç", "c");
-}
+// ---------- Search by title ----------
 
 function filterCards() {
-  const searchText = simplify(searchInput.value);
+  const searchText = searchInput.value.trim().toLowerCase();
   let visibleCount = 0;
 
   cards.forEach(function (card) {
-    const title = simplify(card.querySelector("h3").textContent);
+    const title = card.querySelector("h3").textContent.toLowerCase();
     const matches = title.includes(searchText);
 
     card.hidden = !matches;
@@ -27,7 +21,7 @@ function filterCards() {
     }
   });
 
-  // Mesazhi fshihet kur ka të paktën një rezultat.
+  // The message is hidden when there is at least one result.
   noResults.hidden = visibleCount > 0;
 }
 
@@ -39,9 +33,9 @@ document.getElementById("show-all").addEventListener("click", function () {
 });
 
 
-// ---------- Të preferuarat dhe shporta ----------
+// ---------- Wishlist and cart ----------
 
-// Mbledh të dhënat e produktit nga kartela.
+// Collects the product data from the card.
 function readProduct(card) {
   return {
     title: card.querySelector("h3").textContent,
@@ -50,24 +44,24 @@ function readProduct(card) {
   };
 }
 
-// Mbush zemrat e produkteve që janë të ruajtura.
+// Fills the hearts of the saved products.
 function showHearts() {
-  const favorites = getFavorites();
+  const wishlist = getWishlist();
 
   cards.forEach(function (card) {
     const title = card.querySelector("h3").textContent;
-    const isFavorite = favorites.some(function (item) {
+    const isSaved = wishlist.some(function (item) {
       return item.title === title;
     });
-    card.querySelector(".fav-btn").setAttribute("aria-pressed", isFavorite);
+    card.querySelector(".wish-btn").setAttribute("aria-pressed", isSaved);
   });
 }
 
 cards.forEach(function (card) {
   const product = readProduct(card);
 
-  card.querySelector(".fav-btn").addEventListener("click", function () {
-    toggleFavorite(product);
+  card.querySelector(".wish-btn").addEventListener("click", function () {
+    toggleWishlist(product);
     showHearts();
   });
 
