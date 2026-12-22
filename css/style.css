@@ -234,6 +234,15 @@ svg {
   color: var(--cream-light);
 }
 
+/* Sold out pieces */
+.btn:disabled {
+  border-color: var(--gold);
+  background: transparent;
+  color: var(--moss);
+  opacity: 0.6;
+  cursor: default;
+}
+
 .text-link {
   padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--gold);
@@ -771,6 +780,13 @@ fieldset.size-picker {
   color: var(--cream-light);
 }
 
+.size-option input:disabled + span {
+  border-color: var(--gold);
+  opacity: 0.45;
+  text-decoration: line-through;
+  cursor: default;
+}
+
 .size-option input:focus-visible + span {
   outline: 2px solid var(--gold-dark);
   outline-offset: 2px;
@@ -960,6 +976,17 @@ textarea {
 .error {
   margin: 0;
   color: var(--error);
+}
+
+/* Login: the extra fields of a new account */
+.new-account {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.change-form {
+  margin-top: 1.5rem;
 }
 
 form + .message {

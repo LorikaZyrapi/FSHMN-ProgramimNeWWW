@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VERDE | Admin</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/script.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+
+  <!-- Hidden until admin.js checks that the user is the admin -->
+  <div class="admin" id="admin" hidden>
+    <header class="admin-sidebar">
+      <div class="admin-brand">
+        <a class="logo" href="index.html">VERDE</a>
+        <p class="admin-label">The back room</p>
+      </div>
+
+      <nav class="admin-nav" aria-label="Admin menu">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#orders">Orders</a>
+        <a href="#inventory">Inventory</a>
+      </nav>
+
+      <div class="admin-user">
+        <p><span class="admin-letter" id="admin-letter" aria-hidden="true"></span> <span id="admin-name"></span></p>
+        <a href="shop.html">To the shop</a>
+        <button type="button" class="small-btn" id="logout">Log out</button>
+      </div>
+    </header>
+
+    <main class="admin-main">
+
+      <section class="admin-section" id="section-dashboard" hidden>
+        <div class="admin-heading">
+          <div>
+            <p class="eyebrow">The back room</p>
+            <h1 id="admin-greeting">Welcome.</h1>
+          </div>
+        </div>
+
+        <h2 class="visually-hidden">Orders by status</h2>
+        <ul class="stats" id="stats"></ul>
+
+        <div class="admin-card">
+          <h2>Low on the shelves</h2>
+          <p id="low-stock-empty" hidden>Every piece is well stocked.</p>
+          <ul class="admin-rows" id="low-stock"></ul>
+        </div>
+      </section>
+
+      <section class="admin-section" id="section-orders" hidden>
+        <div class="admin-heading">
+          <div>
+            <p class="eyebrow">Leaving the workshop</p>
+            <h1>Orders</h1>
+          </div>
+          <div class="field">
+            <label for="status-filter">Status</label>
+            <select id="status-filter">
+              <option value="">All statuses</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="message" id="orders-empty" hidden></p>
+        <ul class="admin-card admin-rows" id="order-list"></ul>
+      </section>
+
+      <section class="admin-section" id="section-inventory" hidden>
+        <div class="admin-heading">
+          <div>
+            <p class="eyebrow">What the shelves hold</p>
+            <h1>Inventory</h1>
+          </div>
+          <button type="button" class="btn" id="new-product">New piece</button>
+        </div>
+
+        <form class="admin-card product-form" id="product-form" action="#" method="post" hidden>
+          <h2 id="form-title">New piece</h2>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="title">Title</label>
+              <input type="text" id="title" name="title" aria-describedby="title-error" required>
+              <p class="error" id="title-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="price">Price (€)</label>
+              <input type="number" id="price" name="price" min="1" step="1" required>
+            </div>
+
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" name="category" required>
+                <option value="">Choose a category</option>
+                <option>Outerwear</option>
+                <option>Knitwear</option>
+                <option>Leather</option>
+                <option>Jewellery</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="material">Material</label>
+              <input type="text" id="material" name="material" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="3" required></textarea>
+          </div>
+
+          <div class="image-fields">
+            <div>
+              <div class="field">
+                <label for="image">Photo (path in the images folder)</label>
+                <input type="text" id="image" name="image" list="image-paths" placeholder="images/example.jpg" aria-describedby="image-error" required>
+                <datalist id="image-paths">
+                  <option value="images/clay-suit.jpg"></option>
+                  <option value="images/forest-bag.jpg"></option>
+                  <option value="images/green-stone-pendant.jpg"></option>
+                  <option value="images/oak-fay.jpg"></option>
+                  <option value="images/oak-fay-set.jpg"></option>
+                  <option value="images/sand-robe.jpg"></option>
+                  <option value="images/verdant-jacket.jpg"></option>
+                  <option value="images/verdant-portrait.jpg"></option>
+                </datalist>
+                <p class="error" id="image-error" role="alert"></p>
+              </div>
+
+              <div class="field">
+                <label for="alt">What the photo shows (for screen readers)</label>
+                <input type="text" id="alt" name="alt" required>
+              </div>
+            </div>
+            <img class="image-preview" id="image-preview" alt="Preview of the photo" hidden>
+          </div>
+
+          <fieldset class="sizes">
+            <legend>Sizes and pieces in stock</legend>
+            <div id="size-rows"></div>
+            <button type="button" class="small-btn" id="add-size">Add size</button>
+            <p class="error" id="sizes-error" role="alert"></p>
+          </fieldset>
+
+          <label class="switch-label">
+            <input type="checkbox" class="switch" id="active" name="active" checked>
+            Show in the shop
+          </label>
+
+          <p class="form-actions">
+            <button type="submit" class="btn" id="save-product">Create piece</button>
+            <button type="button" class="btn btn-outline" id="cancel-product">Cancel</button>
+          </p>
+        </form>
+
+        <p class="message" id="products-empty" hidden>There are no pieces. Add the first one with "New piece".</p>
+        <ul class="admin-card admin-rows" id="product-list"></ul>
+      </section>
+
+      <p id="notice" class="notice" role="status" hidden></p>
+    </main>
+  </div>
+
+</body>
+</html>

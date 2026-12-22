@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VERDE | Delivery</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/script.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/delivery.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main menu">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="logo" href="index.html">VERDE</a>
+    <div class="site-tools">
+      <a href="login.html" id="profile-link">Login</a>
+      <a href="wishlist.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>
+        <span class="visually-hidden">Wishlist</span>
+        <span id="wishlist-count">0</span>
+      </a>
+      <a href="cart.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
+        <span class="visually-hidden">Cart</span>
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hidden until delivery.js checks that the user is the courier -->
+    <div class="wrap" id="delivery" hidden>
+      <div class="admin-heading">
+        <div>
+          <p class="eyebrow">Delivery profile</p>
+          <h1 id="greeting" tabindex="-1">Welcome</h1>
+        </div>
+        <button type="button" class="btn btn-outline" id="logout">Log out</button>
+      </div>
+
+      <ul class="stats">
+        <li><span class="admin-label">To deliver</span> <strong id="count-to-deliver">0</strong></li>
+        <li><span class="admin-label">Cash to collect</span> <strong id="cash-to-collect">€0</strong></li>
+        <li><span class="admin-label">Delivered</span> <strong id="count-delivered">0</strong></li>
+      </ul>
+
+      <section class="delivery-section">
+        <div class="admin-heading">
+          <h2>To deliver</h2>
+          <div class="field">
+            <label for="city-filter">City</label>
+            <select id="city-filter"></select>
+          </div>
+        </div>
+        <p class="message" id="to-deliver-empty" hidden>Nothing to deliver. Orders appear here when the admin marks them as shipped.</p>
+        <ul class="admin-card admin-rows" id="to-deliver"></ul>
+      </section>
+
+      <section class="delivery-section">
+        <div class="admin-heading">
+          <h2>Delivered</h2>
+        </div>
+        <p class="message" id="delivered-empty" hidden>No deliveries yet.</p>
+        <ul class="admin-card admin-rows" id="delivered"></ul>
+      </section>
+    </div>
+
+    <p id="notice" class="notice" role="status" hidden></p>
+  </main>
+
+  <footer class="site-footer">
+    <p class="logo">VERDE</p>
+    <p class="foot-links">
+      <a href="shop.html">Shop</a>
+      <a href="profile.html">Profile</a>
+      <a href="cart.html">Cart</a>
+      <a href="contact.html">Contact</a>
+    </p>
+  </footer>
+
+</body>
+</html>

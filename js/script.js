@@ -2,6 +2,8 @@
 // Data is saved only in the browser, with localStorage.
 
 const MAX_QUANTITY = 10;
+const ADMIN_EMAIL = "admin@verde.test";
+const COURIER_EMAIL = "delivery@verde.test";
 
 
 // ---------- Saving data ----------
@@ -29,10 +31,24 @@ function getUser() { return loadData("verde-account", null); }
 function getWishlist() { return loadData("verde-wishlist", []); }
 function getCart() { return loadData("verde-basket", []); }
 
+// Only a demonstration: a real shop would check the roles on a server, with a password.
+function hasEmail(email) {
+  const user = getUser();
+  return user !== null && user.email.toLowerCase() === email;
+}
+
+function isAdmin() { return hasEmail(ADMIN_EMAIL); }
+function isCourier() { return hasEmail(COURIER_EMAIL); }
+
 
 // ---------- Header ----------
 
 function updateHeader() {
+  // The admin page has its own menu, without these counters.
+  if (document.getElementById("wishlist-count") === null) {
+    return;
+  }
+
   document.getElementById("wishlist-count").textContent = getWishlist().length;
 
   let count = 0;
@@ -45,6 +61,19 @@ function updateHeader() {
     const profileLink = document.getElementById("profile-link");
     profileLink.href = "profile.html";
     profileLink.textContent = "Profile";
+
+    // The admin also gets a link to the admin page (only once).
+    if (isAdmin() && document.getElementById("admin-link") === null) {
+      const adminLink = makeElement("a", "Admin");
+      adminLink.id = "admin-link";
+      adminLink.href = "admin.html";
+      profileLink.before(adminLink);
+    }
+
+    // The courier's profile is the delivery page.
+    if (isCourier()) {
+      profileLink.href = "delivery.html";
+    }
   }
 }
 
@@ -73,17 +102,23 @@ function toggleWishlist(product) {
 // The same piece in two sizes is kept as two separate items.
 function addToCart(product, size) {
   size = size || "";
+  const max = getMaxQuantity(product.title, size); // in products.js
   const cart = getCart();
   const existing = cart.find(function (item) {
     return item.title === product.title && (item.size || "") === size;
   });
 
+  if (max === 0) {
+    showNotice(itemName({ title: product.title, size: size }) + " is sold out.");
+    return;
+  }
+
   if (existing === undefined) {
     cart.push({ title: product.title, price: product.price, image: product.image, size: size, quantity: 1 });
-  } else if (existing.quantity < MAX_QUANTITY) {
+  } else if (existing.quantity < max) {
     existing.quantity++;
   } else {
-    showNotice("You can add up to " + MAX_QUANTITY + " of each piece.");
+    showNotice("You can add up to " + max + " of this piece.");
     return;
   }
 
@@ -99,7 +134,8 @@ function itemName(item) {
 // Shows every size as a button inside "container". Only one can be chosen.
 // With a single size, that size is already chosen.
 // "name" must be different for every picker on the page.
-function makeSizePicker(container, sizes, name) {
+// "title" is the product, to find which sizes are sold out.
+function makeSizePicker(container, sizes, name, title) {
   container.innerHTML = "";
   sizes.forEach(function (size) {
     const label = document.createElement("label");
@@ -109,7 +145,8 @@ function makeSizePicker(container, sizes, name) {
     radio.type = "radio";
     radio.name = name;
     radio.value = size;
-    radio.checked = sizes.length === 1;
+    radio.disabled = getStock(title, size) === 0;
+    radio.checked = sizes.length === 1 && !radio.disabled;
 
     label.append(radio, makeElement("span", size));
     container.append(label);
@@ -207,7 +244,16 @@ function openDetails(product) {
   document.getElementById("dialog-description").textContent = product.description || "";
   document.getElementById("dialog-material").textContent = product.material || "";
   document.querySelector(".dialog-facts").hidden = !product.material;
-  makeSizePicker(document.getElementById("dialog-sizes"), sizes, "dialog-size");
+  makeSizePicker(document.getElementById("dialog-sizes"), sizes, "dialog-size", product.title);
+
+  // Sold out when no size can be chosen (or, without sizes, when the piece is gone).
+  const soldOut = sizes.length > 0
+    ? document.querySelector("#dialog-sizes input:enabled") === null
+    : getStock(product.title, "") === 0;
+  const cartButton = document.getElementById("dialog-cart");
+  cartButton.disabled = soldOut;
+  cartButton.textContent = soldOut ? "Sold out" : "Add to cart";
+
   document.querySelector(".product-dialog .size-picker").hidden = sizes.length === 0;
   document.getElementById("dialog-price").textContent = "€" + product.price;
   showDialogWish();
@@ -241,7 +287,7 @@ function setUpDetails() {
     const hasSizes = dialogSizes.querySelector("input") !== null;
     if (size === "" && hasSizes) {
       showNotice("Choose a size first.");
-      dialogSizes.querySelector("input").focus();
+      dialogSizes.querySelector("input:enabled").focus();
       return;
     }
     addToCart(openProduct, size);

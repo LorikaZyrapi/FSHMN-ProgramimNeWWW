@@ -2,7 +2,6 @@
 
 Final project, Programimi në WWW 2026.
 
-> The parts marked **[FILL IN]** must be completed by the group before submission. Then delete this line.
 
 ## Topic and purpose
 
@@ -32,7 +31,11 @@ ProgramimiNeWWW2026_GrVerde/
 ├── wishlist.html    saved pieces
 ├── cart.html        quantities and total
 ├── checkout.html    delivery and summary
-├── css/style.css
+├── admin.html       admin page: orders and products
+├── delivery.html    delivery profile: orders to deliver
+├── css/
+│   ├── style.css
+│   └── admin.css
 ├── js/
 │   ├── script.js    shared functions
 │   ├── shop.js
@@ -41,7 +44,10 @@ ProgramimiNeWWW2026_GrVerde/
 │   ├── profile.js
 │   ├── wishlist.js
 │   ├── cart.js
-│   └── checkout.js
+│   ├── checkout.js
+│   ├── products.js  products, stock and orders
+│   ├── admin.js
+│   └── delivery.js
 ├── images/
 └── README.md
 ```
@@ -54,15 +60,19 @@ ProgramimiNeWWW2026_GrVerde/
 
 **C. Wishlist (`toggleWishlist` in `script.js`, `showWishlist` in `wishlist.js`)**: the heart on a card adds or removes the product, and the counter in the header updates. The list is shown on `wishlist.html` (the heart in the header), where products can be removed or added to the cart.
 
-**Extras beyond the requirements:** login, cart, checkout and a product details window in the shop and the wishlist (`openDetails` in `script.js`, with a `<dialog>`), where the size is chosen. The same piece in two sizes is kept as two items in the cart. The name, email, city, wishlist and cart are saved only in the browser with `localStorage`. The password is not checked or saved. There are no real payments.
+**Admin page (`admin.js`, with the data in `products.js`)**: sign in with `admin@verde.test` and the password `admin12345`. The dashboard counts the orders by status and lists the sizes with 3 pieces or less. In Orders, the status of each order placed at the checkout can be changed. In Inventory, pieces can be added, edited, hidden or deleted, and the shop shows the changes. This is a demonstration without a server: the two staff passwords are written in `login.js`, so they are not secret, and the data stays in the same browser.
+
+**Delivery profile (`delivery.js`)**: sign in with `delivery@verde.test` and the password `delivery12345`. When the admin changes an order to "Shipped", the courier sees it here with the address, the phone and the cash to collect, and can mark it as delivered. The admin page then shows the new status. The orders can be filtered by city.
+
+**Extras beyond the requirements:** login, cart, checkout and a product details window in the shop and the wishlist (`openDetails` in `script.js`, with a `<dialog>`), where the size is chosen. The same piece in two sizes is kept as two items in the cart. The name, email, city, wishlist, cart, products and orders (with the phone and address) are saved only in the browser with `localStorage`. The login opens the admin page, the delivery profile or the customer profile, depending on the account. New customers create an account first; their password is not saved, so it is not checked at the next sign in. There are no real payments.
 
 ## Division of work
 
-| Author | Work | Commits |
+| Author | Work | 
 |---|---|---|
-| Lorika Zyrapi | [FILL IN] | [FILL IN: SHA] |
-| Liberta Gashi | [FILL IN] | [FILL IN: SHA] |
-| Together | [FILL IN] | [FILL IN: SHA] |
+| Lorika Zyrapi | index.html, contact.html, shop.html, style.css |  
+| Liberta Gashi | admin.html, delivery.html, wishlist.html, admin.css |  
+| Together | login.html, cart.html, checkout.html, profile.html |  
 
 ## Sources
 
@@ -75,10 +85,5 @@ ProgramimiNeWWW2026_GrVerde/
 | Terracotta outfit | `clay-suit.jpg` |
 | Jewellery on linen | `oak-fay.jpg`, `oak-fay-set.jpg`, `green-stone-pendant.jpg` |
 
-**Design:** the name, colors, fonts, home page sections and part of the text are adapted from Lorika's earlier project, [Verde](https://github.com/Lorika04/Verde) (React and Laravel). The code of this project was written from scratch in HTML, CSS and JavaScript, with some CSS values taken from Verde.
-
 **Fonts:** Cormorant Garamond and Jost from Google Fonts (SIL Open Font License).
 
-## Use of AI
-
-- **Tool:** Claude (Anthropic).

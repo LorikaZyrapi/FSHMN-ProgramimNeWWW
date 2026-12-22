@@ -36,8 +36,11 @@ function showWishlist() {
       makeButton("Add to cart", "Add to cart " + product.title, function () {
         if (sizes.length > 1) {
           openDetails(product);
-          document.querySelector("#dialog-sizes input").focus();
-          showNotice("Choose a size, then add it to your cart.");
+          const firstSize = document.querySelector("#dialog-sizes input:enabled");
+          if (firstSize !== null) { // null when every size is sold out
+            firstSize.focus();
+            showNotice("Choose a size, then add it to your cart.");
+          }
         } else {
           addToCart(product, sizes[0] || "");
         }

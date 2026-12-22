@@ -39,7 +39,7 @@ function showCart() {
       changeQuantity(index, 1);
     });
     minus.disabled = item.quantity === 1;
-    plus.disabled = item.quantity === MAX_QUANTITY;
+    plus.disabled = item.quantity >= getMaxQuantity(item.title, item.size);
 
     const quantity = document.createElement("div");
     quantity.className = "quantity";

@@ -39,6 +39,18 @@ function checkPhone(input) {
   return isValid;
 }
 
+// Returns an error for the first piece without enough stock, or "" when all is fine.
+function findStockError() {
+  const missing = orderCart.find(function (item) {
+    return item.quantity > getStock(item.title, item.size);
+  });
+  if (missing === undefined) {
+    return "";
+  }
+  return "Not enough stock for " + itemName(missing) + ": " +
+    getStock(missing.title, missing.size) + " left. Please change your cart.";
+}
+
 orderForm.addEventListener("submit", function (event) {
   event.preventDefault(); // stops the real submit
 
@@ -54,13 +66,29 @@ orderForm.addEventListener("submit", function (event) {
     return;
   }
 
+  const stockError = findStockError();
+  document.getElementById("stock-error").textContent = stockError;
+  if (stockError !== "") {
+    return;
+  }
+
+  // Saved in this browser, so it appears on the admin page.
+  placeOrder({
+    name: nameInput.value.trim(),
+    email: document.getElementById("email").value,
+    phone: document.getElementById("phone").value.trim(),
+    address: addressInput.value.trim(),
+    city: document.getElementById("city").value,
+    payment: document.getElementById("payment").value
+  }, orderCart);
+
   const confirmation = document.getElementById("confirmation");
   confirmation.textContent =
     "Thank you, " + nameInput.value.trim() + "! " +
     "Total: €" + getTotal(orderCart) + ". " +
     "Delivery: " + addressInput.value.trim() + ", " + document.getElementById("city").value + ". " +
     "Payment: " + document.getElementById("payment").value + ". " +
-    "This is only a demonstration: no order was sent and nothing was paid.";
+    "This is only a demonstration: the order is saved only in this browser and nothing was paid.";
   confirmation.hidden = false;
   checkout.hidden = true;
 
