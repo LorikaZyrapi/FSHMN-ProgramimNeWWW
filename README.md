@@ -64,7 +64,7 @@ ProgramimiNeWWW2026_GrVerde/
 
 ## Sources
 
-**Images:** all of them are cropped from four AI-generated images, made with [FILL IN: confirm the tool, e.g. Google Gemini]. The original files contain an origin record (C2PA) from Google. License/terms: [FILL IN: the tool's terms of use].
+**Images:** AI-generated images, made with Google Gemini and some sourced from Pinterest. The original files contain an origin record (C2PA) from Google. License/terms: [FILL IN: the tool's terms of use].
 
 | Original image | Files in the project |
 |---|---|
