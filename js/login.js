@@ -1,4 +1,4 @@
-// The login is a demonstration: only the name and email are saved, never the password.
+// The login is a demonstration: only the name, email and city are saved, never the password.
 
 const loginForm = document.getElementById("login-form");
 
@@ -22,7 +22,8 @@ loginForm.addEventListener("submit", function (event) {
 
   saveData("verde-account", {
     name: nameInput.value.trim(),
-    email: document.getElementById("email").value
+    email: document.getElementById("email").value,
+    city: document.getElementById("city").value
   });
   location.href = "profile.html";
 });

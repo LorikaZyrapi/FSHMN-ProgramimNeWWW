@@ -6,7 +6,7 @@ Final project, Programimi në WWW 2026.
 
 ## Topic and purpose
 
-VERDE is a small imaginary business that presents clothing and accessories in earth tones. Visitors can learn about the shop, search for pieces, save favorites to their profile and try the cart, checkout and contact form. The login and checkout are demonstrations only.
+VERDE is a small imaginary business that presents clothing and accessories in earth tones. Visitors can learn about the shop, search for pieces, save favorites to a wishlist and try the cart, checkout and contact form. The login and checkout are demonstrations only.
 
 **Authors:**
 
@@ -28,7 +28,8 @@ ProgramimiNeWWW2026_GrVerde/
 ├── shop.html        search, products, hearts
 ├── contact.html     contact form
 ├── login.html       login (demonstration)
-├── profile.html     wishlist
+├── profile.html     user details
+├── wishlist.html    saved pieces
 ├── cart.html        quantities and total
 ├── checkout.html    delivery and summary
 ├── css/style.css
@@ -38,6 +39,7 @@ ProgramimiNeWWW2026_GrVerde/
 │   ├── contact.js
 │   ├── login.js
 │   ├── profile.js
+│   ├── wishlist.js
 │   ├── cart.js
 │   └── checkout.js
 ├── images/
@@ -50,9 +52,9 @@ ProgramimiNeWWW2026_GrVerde/
 
 **B. Form (`contact.js`, with `checkLength` in `script.js`)**: besides the HTML validation, the name must have at least 3 characters and the message at least 10, after `trim()`. Errors appear under the field. The real submit is stopped with `preventDefault()`, and the page shows a summary that says it is only a demonstration.
 
-**C. Wishlist (`toggleWishlist` in `script.js`, `showWishlist` in `profile.js`)**: the heart on a card adds or removes the product, and the counter in the header updates. The list is shown in the profile, where products can be removed.
+**C. Wishlist (`toggleWishlist` in `script.js`, `showWishlist` in `wishlist.js`)**: the heart on a card adds or removes the product, and the counter in the header updates. The list is shown on `wishlist.html` (the heart in the header), where products can be removed or added to the cart.
 
-**Extras beyond the requirements:** login, cart and checkout. The name, email, wishlist and cart are saved only in the browser with `localStorage`. The password is not checked or saved. There are no real payments.
+**Extras beyond the requirements:** login, cart and checkout. The name, email, city, wishlist and cart are saved only in the browser with `localStorage`. The password is not checked or saved. There are no real payments.
 
 ## Division of work
 

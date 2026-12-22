@@ -22,6 +22,7 @@ document.getElementById("order-total").textContent = "€" + getTotal(orderCart)
 if (orderUser !== null) {
   document.getElementById("name").value = orderUser.name;
   document.getElementById("email").value = orderUser.email;
+  document.getElementById("city").value = orderUser.city || "";
 }
 
 // The phone needs at least 8 digits. Spaces and "+" are not counted.

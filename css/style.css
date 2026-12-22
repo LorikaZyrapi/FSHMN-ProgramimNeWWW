@@ -800,6 +800,22 @@ form + .message {
   font-size: 1.25rem;
 }
 
+/* Profile: the user's details, centered under the greeting */
+.profile-card {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.profile-card ul {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.profile-card li > :last-child {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   margin-top: 3rem;
