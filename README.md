@@ -73,13 +73,10 @@ ProgramimiNeWWW2026_GrVerde/
 | Terracotta outfit | `clay-suit.jpg` |
 | Jewellery on linen | `oak-fay.jpg`, `oak-fay-set.jpg`, `green-stone-pendant.jpg` |
 
-**Design:** the name, colors, fonts, home page sections and part of the text are adapted from Lorika Zyrapi's earlier project, [Verde](https://github.com/Lorika04/Verde) (React and Laravel). The code of this project was written from scratch in HTML, CSS and JavaScript, with some CSS values taken from Verde.
+**Design:** the name, colors, fonts, home page sections and part of the text are adapted from Lorika's earlier project, [Verde](https://github.com/Lorika04/Verde) (React and Laravel). The code of this project was written from scratch in HTML, CSS and JavaScript, with some CSS values taken from Verde.
 
 **Fonts:** Cormorant Garamond and Jost from Google Fonts (SIL Open Font License).
 
 ## Use of AI
 
 - **Tool:** Claude (Anthropic).
-- **Where it was used:** the HTML, CSS, JavaScript (including the login, profile, cart and checkout), the text and this README; cropping the images. The earlier Verde project was also built with the help of Claude Code.
-- **Images:** AI-generated (see Sources).
-- **What we checked or changed ourselves:** [FILL IN: write only what you really did, e.g. testing at 360 px and 1000 px, changes to text or code]
