@@ -54,7 +54,7 @@ ProgramimiNeWWW2026_GrVerde/
 
 **C. Wishlist (`toggleWishlist` in `script.js`, `showWishlist` in `wishlist.js`)**: the heart on a card adds or removes the product, and the counter in the header updates. The list is shown on `wishlist.html` (the heart in the header), where products can be removed or added to the cart.
 
-**Extras beyond the requirements:** login, cart and checkout. The name, email, city, wishlist and cart are saved only in the browser with `localStorage`. The password is not checked or saved. There are no real payments.
+**Extras beyond the requirements:** login, cart, checkout and a product details window in the shop and the wishlist (`openDetails` in `script.js`, with a `<dialog>`), where the size is chosen. The same piece in two sizes is kept as two items in the cart. The name, email, city, wishlist and cart are saved only in the browser with `localStorage`. The password is not checked or saved. There are no real payments.
 
 ## Division of work
 

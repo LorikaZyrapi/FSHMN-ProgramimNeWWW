@@ -2,22 +2,17 @@
 
 const cartList = document.getElementById("cart-list");
 
-// step is 1 or -1.
-function changeQuantity(title, step) {
+// "index" is the item's place in the cart. step is 1 or -1.
+function changeQuantity(index, step) {
   const cart = getCart();
-  const item = cart.find(function (product) {
-    return product.title === title;
-  });
-
-  item.quantity += step;
+  cart[index].quantity += step;
   saveData("verde-basket", cart);
   showCart();
 }
 
-function removeFromCart(title) {
-  const cart = getCart().filter(function (product) {
-    return product.title !== title;
-  });
+function removeFromCart(index) {
+  const cart = getCart();
+  cart.splice(index, 1);
   saveData("verde-basket", cart);
   showCart();
 }
@@ -33,14 +28,15 @@ function showCart() {
   document.getElementById("cart-total").textContent = "€" + getTotal(cart);
   cartList.innerHTML = "";
 
-  cart.forEach(function (item) {
+  cart.forEach(function (item, index) {
     const row = makeRow(item);
+    const name = itemName(item);
 
-    const minus = makeButton("−", "One less " + item.title, function () {
-      changeQuantity(item.title, -1);
+    const minus = makeButton("−", "One less " + name, function () {
+      changeQuantity(index, -1);
     });
-    const plus = makeButton("+", "One more " + item.title, function () {
-      changeQuantity(item.title, 1);
+    const plus = makeButton("+", "One more " + name, function () {
+      changeQuantity(index, 1);
     });
     minus.disabled = item.quantity === 1;
     plus.disabled = item.quantity === MAX_QUANTITY;
@@ -49,8 +45,8 @@ function showCart() {
     quantity.className = "quantity";
     quantity.append(minus, makeElement("span", item.quantity), plus);
 
-    const remove = makeButton("Remove", "Remove " + item.title, function () {
-      removeFromCart(item.title);
+    const remove = makeButton("Remove", "Remove " + name, function () {
+      removeFromCart(index);
     });
 
     row.append(quantity, remove);

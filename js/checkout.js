@@ -10,10 +10,16 @@ checkout.hidden = orderCart.length === 0;
 
 orderCart.forEach(function (item) {
   const row = document.createElement("li");
-  row.append(
-    makeElement("span", item.quantity + " × " + item.title),
-    makeElement("span", "€" + item.price * item.quantity)
-  );
+
+  // A small photo next to the name of the piece.
+  const image = document.createElement("img");
+  image.src = item.image;
+  image.alt = "";
+  const name = document.createElement("span");
+  name.className = "order-item";
+  name.append(image, makeElement("span", item.quantity + " × " + itemName(item)));
+
+  row.append(name, makeElement("span", "€" + item.price * item.quantity));
   document.getElementById("order-list").append(row);
 });
 document.getElementById("order-total").textContent = "€" + getTotal(orderCart);

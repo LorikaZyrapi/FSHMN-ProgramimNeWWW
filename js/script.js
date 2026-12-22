@@ -50,7 +50,8 @@ function updateHeader() {
 
 
 // ---------- Wishlist and cart ----------
-// A product looks like this: { title, price, image }
+// A product looks like this: { title, price, image, sizes, category, description, material, alt }
+// A cart item also has the chosen size and the quantity: { title, price, image, size, quantity }
 
 // Adds the product if it's missing, removes it if it's already saved.
 function toggleWishlist(product) {
@@ -69,14 +70,16 @@ function toggleWishlist(product) {
   saveData("verde-wishlist", wishlist);
 }
 
-function addToCart(product) {
+// The same piece in two sizes is kept as two separate items.
+function addToCart(product, size) {
+  size = size || "";
   const cart = getCart();
   const existing = cart.find(function (item) {
-    return item.title === product.title;
+    return item.title === product.title && (item.size || "") === size;
   });
 
   if (existing === undefined) {
-    cart.push({ title: product.title, price: product.price, image: product.image, quantity: 1 });
+    cart.push({ title: product.title, price: product.price, image: product.image, size: size, quantity: 1 });
   } else if (existing.quantity < MAX_QUANTITY) {
     existing.quantity++;
   } else {
@@ -85,7 +88,38 @@ function addToCart(product) {
   }
 
   saveData("verde-basket", cart);
-  showNotice(product.title + " was added to your cart.");
+  showNotice(itemName({ title: product.title, size: size }) + " was added to your cart.");
+}
+
+// "Verdant Jacket (M)", or only the title when there is no size.
+function itemName(item) {
+  return item.size ? item.title + " (" + item.size + ")" : item.title;
+}
+
+// Shows every size as a button inside "container". Only one can be chosen.
+// With a single size, that size is already chosen.
+// "name" must be different for every picker on the page.
+function makeSizePicker(container, sizes, name) {
+  container.innerHTML = "";
+  sizes.forEach(function (size) {
+    const label = document.createElement("label");
+    label.className = "size-option";
+
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = name;
+    radio.value = size;
+    radio.checked = sizes.length === 1;
+
+    label.append(radio, makeElement("span", size));
+    container.append(label);
+  });
+}
+
+// Returns the chosen size, or "" when none is chosen yet.
+function getChosenSize(container) {
+  const checked = container.querySelector("input:checked");
+  return checked === null ? "" : checked.value;
 }
 
 function getTotal(cart) {
@@ -128,14 +162,96 @@ function makeButton(text, label, onClick) {
   return button;
 }
 
-// Builds a row with photo, title and price, for the profile and the cart.
+// Builds a row with photo, title and price, for the wishlist and the cart.
+// In the cart the title also has the size, e.g. "Verdant Jacket (M)".
 function makeRow(product) {
   const row = document.createElement("li");
   const image = document.createElement("img");
   image.src = product.image;
   image.alt = "";
-  row.append(image, makeElement("h3", product.title), makeElement("p", "€" + product.price));
+  row.append(image, makeElement("h3", itemName(product)), makeElement("p", "€" + product.price));
   return row;
+}
+
+
+// ---------- Product details ----------
+// The details window (<dialog id="product-dialog">) of the shop and the wishlist.
+
+let openProduct = null; // the product shown in the window
+let afterWishlistChange = function () {}; // each page says what to refresh
+
+function isSaved(title) {
+  return getWishlist().some(function (item) {
+    return item.title === title;
+  });
+}
+
+function showDialogWish() {
+  const button = document.getElementById("dialog-wish");
+  const saved = isSaved(openProduct.title);
+  button.setAttribute("aria-pressed", saved);
+  button.textContent = saved ? "Remove from wishlist" : "Add to wishlist";
+}
+
+// Fills the window with the product's data and opens it.
+// Pieces saved to the wishlist before the details existed may miss some fields.
+function openDetails(product) {
+  openProduct = product;
+  const dialog = document.getElementById("product-dialog");
+  const sizes = product.sizes || [];
+
+  document.getElementById("dialog-image").src = product.image;
+  document.getElementById("dialog-image").alt = product.alt || "";
+  document.getElementById("dialog-category").textContent = product.category || "";
+  document.getElementById("dialog-title").textContent = product.title;
+  document.getElementById("dialog-description").textContent = product.description || "";
+  document.getElementById("dialog-material").textContent = product.material || "";
+  document.querySelector(".dialog-facts").hidden = !product.material;
+  makeSizePicker(document.getElementById("dialog-sizes"), sizes, "dialog-size");
+  document.querySelector(".product-dialog .size-picker").hidden = sizes.length === 0;
+  document.getElementById("dialog-price").textContent = "€" + product.price;
+  showDialogWish();
+
+  // The open window covers the page, so the cart notice moves into it.
+  dialog.append(document.getElementById("notice"));
+  dialog.showModal();
+}
+
+function setUpDetails() {
+  const dialog = document.getElementById("product-dialog");
+  const dialogSizes = document.getElementById("dialog-sizes");
+
+  dialog.addEventListener("close", function () {
+    document.querySelector("main").append(document.getElementById("notice"));
+  });
+
+  document.getElementById("dialog-close").addEventListener("click", function () {
+    dialog.close();
+  });
+
+  // A click on the dark area outside the box closes it too.
+  dialog.addEventListener("click", function (event) {
+    if (event.target === dialog) {
+      dialog.close();
+    }
+  });
+
+  document.getElementById("dialog-cart").addEventListener("click", function () {
+    const size = getChosenSize(dialogSizes);
+    const hasSizes = dialogSizes.querySelector("input") !== null;
+    if (size === "" && hasSizes) {
+      showNotice("Choose a size first.");
+      dialogSizes.querySelector("input").focus();
+      return;
+    }
+    addToCart(openProduct, size);
+  });
+
+  document.getElementById("dialog-wish").addEventListener("click", function () {
+    toggleWishlist(openProduct);
+    showDialogWish();
+    afterWishlistChange();
+  });
 }
 
 
@@ -161,3 +277,8 @@ function focusFirstError(form) {
 
 
 updateHeader();
+
+// Only the shop and the wishlist have the details window.
+if (document.getElementById("product-dialog") !== null) {
+  setUpDetails();
+}

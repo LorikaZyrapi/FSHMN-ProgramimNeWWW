@@ -47,6 +47,31 @@
       <ul class="rows" id="wishlist"></ul>
     </section>
 
+    <!-- Product details: filled by openDetails in script.js -->
+    <dialog id="product-dialog" class="product-dialog" aria-labelledby="dialog-title">
+      <button type="button" class="dialog-close" id="dialog-close" aria-label="Close the details">×</button>
+      <div class="dialog-body">
+        <img id="dialog-image" src="" alt="">
+        <div>
+          <p class="category" id="dialog-category"></p>
+          <h3 id="dialog-title"></h3>
+          <p id="dialog-description"></p>
+          <ul class="dialog-facts">
+            <li><span>Material</span> <span id="dialog-material"></span></li>
+          </ul>
+          <fieldset class="size-picker">
+            <legend>Size</legend>
+            <div id="dialog-sizes"></div>
+          </fieldset>
+          <p class="price" id="dialog-price"></p>
+          <p class="dialog-actions">
+            <button type="button" class="btn" id="dialog-cart">Add to cart</button>
+            <button type="button" class="btn btn-outline" id="dialog-wish" aria-pressed="false">Add to wishlist</button>
+          </p>
+        </div>
+      </div>
+    </dialog>
+
     <p id="notice" class="notice" role="status" hidden></p>
   </main>
 

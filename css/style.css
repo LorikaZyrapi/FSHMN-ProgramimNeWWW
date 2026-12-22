@@ -599,6 +599,204 @@ svg {
   fill: currentColor;
 }
 
+/* ---------- Shop: product details ---------- */
+.details-btn {
+  align-self: center;
+  margin: 0.3rem 0 0.8rem;
+  padding: 0 0 0.4rem;
+  border-top: 0;
+  border-right: 0;
+  border-left: 0;
+  background: transparent;
+  color: var(--forest);
+  cursor: pointer;
+}
+
+.details-btn:hover {
+  color: var(--gold-dark);
+}
+
+.card .arch img,
+.rows img.clickable {
+  cursor: pointer;
+}
+
+/* Wishlist: the title opens the details */
+.title-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.title-btn:hover {
+  color: var(--gold-dark);
+}
+
+.product-dialog {
+  width: min(860px, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 2.5rem 1.5rem 1.5rem;
+  border: 1px solid var(--gold);
+  border-radius: 22px;
+  background: var(--cream-light);
+  color: var(--ink);
+}
+
+.product-dialog::backdrop {
+  background: rgba(34, 48, 31, 0.6);
+}
+
+.dialog-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--forest);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dialog-close:hover {
+  background: var(--forest);
+  color: var(--cream-light);
+}
+
+.dialog-body {
+  display: grid;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.dialog-body img {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  aspect-ratio: 3 / 4;
+  padding: 5px;
+  border: 1px solid var(--gold);
+  border-radius: 999px 999px 14px 14px;
+  object-fit: cover;
+}
+
+.dialog-body h3 {
+  margin-bottom: 0.8rem;
+  font-size: 2rem;
+}
+
+.dialog-facts {
+  margin: 0 0 1.2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.dialog-facts li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--gold-soft);
+}
+
+.dialog-facts li span:last-child {
+  text-align: right;
+}
+
+/* Sizes: every size is a button, the chosen one is filled in green */
+.size-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  border: 0;
+}
+
+fieldset.size-picker {
+  display: block; /* the buttons are in the flex box inside it */
+}
+
+.size-picker legend {
+  margin-bottom: 0.6rem;
+  padding: 0;
+  color: var(--moss);
+}
+
+#dialog-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.rows .size-picker {
+  margin: 0;
+}
+
+.size-option {
+  position: relative;
+  cursor: pointer;
+}
+
+/* The round radio is hidden; the text around it looks like a button */
+.size-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.size-option span {
+  display: inline-block;
+  min-width: 2.8rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  color: var(--forest);
+  text-align: center;
+}
+
+.size-option:hover span {
+  border-color: var(--forest);
+}
+
+.size-option input:checked + span {
+  border-color: var(--forest);
+  background: var(--forest);
+  color: var(--cream-light);
+}
+
+.size-option input:focus-visible + span {
+  outline: 2px solid var(--gold-dark);
+  outline-offset: 2px;
+}
+
+.dialog-body .price {
+  font-size: 1.4rem;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+@media (min-width: 700px) {
+  .product-dialog {
+    padding: 2.5rem;
+  }
+
+  .dialog-body {
+    grid-template-columns: 1fr 1.2fr;
+  }
+}
+
 .message {
   padding: 1rem 1.5rem;
   border: 1px solid var(--gold);
@@ -798,6 +996,27 @@ form + .message {
   margin: 0;
   border: 0;
   font-size: 1.25rem;
+}
+
+/* Checkout: a small photo next to the name, like the photos in the cart */
+.order-summary li {
+  align-items: center;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.order-item img {
+  flex: none;
+  width: 40px;
+  height: 60px;
+  padding: 2px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 /* Profile: the user's details, centered under the greeting */
