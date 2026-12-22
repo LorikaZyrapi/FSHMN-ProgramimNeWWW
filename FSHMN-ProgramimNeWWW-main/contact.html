@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VERDE | Contact</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main menu">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="contact.html" class="active" aria-current="page">Contact</a>
+    </nav>
+    <a class="logo" href="index.html">VERDE</a>
+    <div class="site-tools">
+      <a href="login.html" id="profile-link">Login</a>
+      <a href="profile.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>
+        <span class="visually-hidden">Wishlist</span>
+        <span id="wishlist-count">0</span>
+      </a>
+      <a href="cart.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
+        <span class="visually-hidden">Cart</span>
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro">
+      <p class="eyebrow">Contact</p>
+      <h1>Write to us <em>slowly</em>.</h1>
+      <p>Ask about a piece, a size or a return. All fields are required.</p>
+    </section>
+
+    <section class="wrap two-columns">
+      <div>
+        <h2>Your message</h2>
+        <form id="contact-form" action="#" method="post">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" required>
+          <p class="error" id="name-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="topic">Reason for contact</label>
+          <select id="topic" name="topic" required>
+            <option value="">Choose a reason</option>
+            <option>Question about a piece</option>
+            <option>Sizes</option>
+            <option>Return or exchange</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" aria-describedby="message-error" required></textarea>
+          <p class="error" id="message-error" role="alert"></p>
+        </div>
+
+          <button type="submit" class="btn">Send message</button>
+        </form>
+        <div id="confirmation" class="message" role="status" hidden></div>
+      </div>
+      <div class="mirror side-mirror">
+        <img src="images/oak-fay.jpg" alt="Bracelets, earrings and a pendant on linen cloth">
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="logo">VERDE</p>
+    <p class="foot-links">
+      <a href="shop.html">Shop</a>
+      <a href="profile.html">Profile</a>
+      <a href="cart.html">Cart</a>
+      <a href="contact.html">Contact</a>
+    </p>
+  </footer>
+
+</body>
+</html>

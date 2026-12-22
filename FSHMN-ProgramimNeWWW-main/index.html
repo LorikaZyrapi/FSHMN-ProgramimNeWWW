@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VERDE | Home</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main menu">
+      <a href="index.html" class="active" aria-current="page">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="logo" href="index.html">VERDE</a>
+    <div class="site-tools">
+      <a href="login.html" id="profile-link">Login</a>
+      <a href="profile.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>
+        <span class="visually-hidden">Wishlist</span>
+        <span id="wishlist-count">0</span>
+      </a>
+      <a href="cart.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
+        <span class="visually-hidden">Cart</span>
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Est. quietly</p>
+        <h1>Worn <em>softly</em>, kept for a lifetime.</h1>
+        <p>Earth-toned clothing and accessories for the considered wardrobe. Nothing loud, nothing extra: only linen, wool and leather that outlast every season.</p>
+        <a class="btn" href="shop.html">Shop the feature</a>
+      </div>
+      <div class="hero-mirrors">
+        <figure class="mirror mirror-main">
+          <img src="images/verdant-portrait.jpg" alt="Woman in a green jacket holding a leather bag in a pine forest">
+          <figcaption class="plaque">
+            <span class="plaque-label">This season's reflection</span>
+            Verdant Jacket <span class="price">€210</span>
+          </figcaption>
+        </figure>
+        <figure class="mirror mirror-side">
+          <img src="images/oak-fay.jpg" alt="Bracelets, earrings and a pendant on linen cloth">
+          <figcaption class="plaque">
+            <span class="plaque-label">Second reflection</span>
+            Oak Fay Set <span class="price">€76</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div>
+        <h2 class="eyebrow">About VERDE</h2>
+        <p class="drop-cap">Verde began in a small atelier with a single conviction: clothes should hold you, not shout over you. We work with the fibers nature already perfected, such as flax, wool, silk and leather, and cut them into pieces that ask for nothing but time.</p>
+        <p>Each garment is made in limited runs by hands we know by name. No seasons chased, no trends obeyed. When a piece leaves our atelier, it is because it earned its place.</p>
+        <ul class="marks">
+          <li><strong>12</strong> Artisans</li>
+          <li><strong>4</strong> Materials</li>
+          <li><strong>0</strong> Compromises</li>
+        </ul>
+        <a class="text-link" href="contact.html">Write to the atelier</a>
+      </div>
+      <div class="about-mirrors">
+        <figure class="mirror">
+          <img src="images/sand-robe.jpg" alt="Long beige knitted robe with a belt and two pockets">
+          <figcaption class="plaque">
+            <span class="plaque-label">Knitwear</span>
+            Sand Robe <span class="price">€145</span>
+          </figcaption>
+        </figure>
+        <figure class="mirror">
+          <img src="images/forest-bag.jpg" alt="Dark green leather handbag">
+          <figcaption class="plaque">
+            <span class="plaque-label">Leather</span>
+            Forest Bag <span class="price">€190</span>
+          </figcaption>
+        </figure>
+        <figure class="mirror">
+          <img src="images/clay-suit.jpg" alt="Woman wearing a terracotta jacket and pleated skirt">
+          <figcaption class="plaque">
+            <span class="plaque-label">Outerwear</span>
+            Clay Suit <span class="price">€240</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ribbon" aria-labelledby="ribbon-title">
+      <div class="ribbon-frame">
+        <!-- The six pieces appear twice so the loop has no gap. -->
+        <div class="ribbon-track">
+          <figure class="mirror">
+            <img src="images/verdant-jacket.jpg" alt="Green wool jacket with gold buttons">
+            <figcaption>Verdant Jacket <span class="price">€210</span></figcaption>
+          </figure>
+          <figure class="mirror">
+            <img src="images/oak-fay-set.jpg" alt="Woven bracelets and earrings with green stones on linen">
+            <figcaption>Oak Fay Set <span class="price">€76</span></figcaption>
+          </figure>
+          <figure class="mirror">
+            <img src="images/clay-suit.jpg" alt="Woman wearing a terracotta jacket and pleated skirt">
+            <figcaption>Clay Suit <span class="price">€240</span></figcaption>
+          </figure>
+          <figure class="mirror">
+            <img src="images/forest-bag.jpg" alt="Dark green leather handbag">
+            <figcaption>Forest Bag <span class="price">€190</span></figcaption>
+          </figure>
+          <figure class="mirror">
+            <img src="images/sand-robe.jpg" alt="Long beige knitted robe with a belt and two pockets">
+            <figcaption>Sand Robe <span class="price">€145</span></figcaption>
+          </figure>
+          <figure class="mirror">
+            <img src="images/green-stone-pendant.jpg" alt="Gold chain pendant with a row of green stones">
+            <figcaption>Green Stone Pendant <span class="price">€54</span></figcaption>
+          </figure>
+          <figure class="mirror" aria-hidden="true">
+            <img src="images/verdant-jacket.jpg" alt="">
+            <figcaption>Verdant Jacket <span class="price">€210</span></figcaption>
+          </figure>
+          <figure class="mirror" aria-hidden="true">
+            <img src="images/oak-fay-set.jpg" alt="">
+            <figcaption>Oak Fay Set <span class="price">€76</span></figcaption>
+          </figure>
+          <figure class="mirror" aria-hidden="true">
+            <img src="images/clay-suit.jpg" alt="">
+            <figcaption>Clay Suit <span class="price">€240</span></figcaption>
+          </figure>
+          <figure class="mirror" aria-hidden="true">
+            <img src="images/forest-bag.jpg" alt="">
+            <figcaption>Forest Bag <span class="price">€190</span></figcaption>
+          </figure>
+          <figure class="mirror" aria-hidden="true">
+            <img src="images/sand-robe.jpg" alt="">
+            <figcaption>Sand Robe <span class="price">€145</span></figcaption>
+          </figure>
+          <figure class="mirror" aria-hidden="true">
+            <img src="images/green-stone-pendant.jpg" alt="">
+            <figcaption>Green Stone Pendant <span class="price">€54</span></figcaption>
+          </figure>
+        </div>
+      </div>
+      <h2 class="eyebrow" id="ribbon-title">The Reflection Series</h2>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="philosophy">
+      <h2>Made of fiber, flocks, and patience.</h2>
+      <p>Flax, wool, silk, leather: nothing invented, only tended. We make fewer pieces, slowly, and every one is meant to be the last of its kind you'll need.</p>
+      <a class="btn" href="shop.html">Enter the shop</a>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="arrivals">
+      <h2>New Arrivals</h2>
+      <div class="arrivals-grid">
+        <a class="piece" href="shop.html#oak-fay-set">
+          <span class="arch"><img src="images/oak-fay-set.jpg" alt="Woven bracelets and earrings with green stones on linen"></span>
+          <h3>Oak Fay Set</h3>
+          <span class="price">€76</span>
+        </a>
+        <a class="piece" href="shop.html#clay-suit">
+          <span class="arch"><img src="images/clay-suit.jpg" alt="Woman wearing a terracotta jacket and pleated skirt"></span>
+          <h3>Clay Suit</h3>
+          <span class="price">€240</span>
+        </a>
+        <a class="piece" href="shop.html#green-stone-pendant">
+          <span class="arch"><img src="images/green-stone-pendant.jpg" alt="Gold chain pendant with a row of green stones"></span>
+          <h3>Green Stone Pendant</h3>
+          <span class="price">€54</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="logo">VERDE</p>
+    <p class="foot-links">
+      <a href="shop.html">Shop</a>
+      <a href="profile.html">Profile</a>
+      <a href="cart.html">Cart</a>
+      <a href="contact.html">Contact</a>
+    </p>
+  </footer>
+
+</body>
+</html>

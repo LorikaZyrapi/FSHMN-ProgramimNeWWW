@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VERDE | Cart</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+  <script src="js/cart.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main menu">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="logo" href="index.html">VERDE</a>
+    <div class="site-tools">
+      <a href="login.html" id="profile-link">Login</a>
+      <a href="profile.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>
+        <span class="visually-hidden">Wishlist</span>
+        <span id="wishlist-count">0</span>
+      </a>
+      <a href="cart.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
+        <span class="visually-hidden">Cart</span>
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro">
+      <h1>Your cart</h1>
+    </section>
+
+    <section class="wrap">
+      <h2 class="visually-hidden">Pieces in your cart</h2>
+      <div id="cart-empty" class="message" hidden>
+        <p>Your cart is empty.</p>
+        <a href="shop.html">Go to the shop</a>
+      </div>
+      <ul class="rows" id="cart-list"></ul>
+      <div class="cart-summary" id="cart-summary" hidden>
+        <p>Total <strong id="cart-total"></strong></p>
+        <a class="btn" href="checkout.html">Go to checkout</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="logo">VERDE</p>
+    <p class="foot-links">
+      <a href="shop.html">Shop</a>
+      <a href="profile.html">Profile</a>
+      <a href="cart.html">Cart</a>
+      <a href="contact.html">Contact</a>
+    </p>
+  </footer>
+
+</body>
+</html>
