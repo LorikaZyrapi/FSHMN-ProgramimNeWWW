@@ -1,4 +1,4 @@
-# VERDE: dyqan i vogël imagjinar i modës së ngadaltë
+# VERDE: Platforme E-commerce 
 
 Projekti përfundimtar, Programimi në WWW 2026.
 
