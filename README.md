@@ -46,7 +46,7 @@ ProgramimiNeWWW2026_GrVerde/
 | Autori | Puna | Commit-et |
 |---|---|---|
 | Lorika Zyrapi | [PLOTËSO] | [PLOTËSO: SHA] |
-| [PLOTËSO: partneri] | [PLOTËSO] | [PLOTËSO: SHA] |
+| Liberta Gashi | [PLOTËSO] | [PLOTËSO: SHA] |
 | Së bashku | [PLOTËSO] | [PLOTËSO: SHA] |
 
 ## Burimet
