@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VERDE | Porosia</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+  <script src="js/porosia.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">VERDE</a>
+    <nav class="site-nav" aria-label="Menuja kryesore">
+      <a href="index.html">Ballina</a>
+      <a href="katalogu.html">Katalogu</a>
+      <a href="kontakti.html">Kontakti</a>
+    </nav>
+    <div class="site-tools">
+      <a class="tool" href="hyrja.html" id="profile-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg>
+        <span id="profile-text">Hyr</span>
+      </a>
+      <a class="tool" href="profili.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>
+        <span class="visually-hidden">Të preferuarat</span>
+        <span class="badge" id="fav-count">0</span>
+      </a>
+      <a class="tool" href="shporta.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
+        <span class="visually-hidden">Shporta</span>
+        <span class="badge" id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap page-top">
+      <h1>Porosia</h1>
+      <div id="order-empty" class="message" hidden>
+        <p>Shporta është bosh, prandaj nuk ka çfarë të porositet.</p>
+        <a href="katalogu.html">Shko te katalogu</a>
+      </div>
+      <div id="confirmation" class="message" role="status" tabindex="-1" hidden></div>
+    </section>
+
+    <section class="wrap two-columns" id="checkout">
+      <div>
+        <h2>Të dhënat e dërgesës</h2>
+        <form id="order-form" action="#" method="post">
+        <div class="field">
+          <label for="name">Emri</label>
+          <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" required>
+          <p class="error" id="name-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="phone">Telefoni</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="phone-error" required>
+          <p class="error" id="phone-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="address">Adresa</label>
+          <input type="text" id="address" name="address" autocomplete="street-address" aria-describedby="address-error" required>
+          <p class="error" id="address-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="city">Qyteti</label>
+          <select id="city" name="city" required>
+            <option value="">Zgjidh qytetin</option>
+            <option>Prishtinë</option>
+            <option>Prizren</option>
+            <option>Pejë</option>
+            <option>Gjakovë</option>
+            <option>Gjilan</option>
+            <option>Mitrovicë</option>
+            <option>Ferizaj</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="payment">Mënyra e pagesës</label>
+          <select id="payment" name="payment" required>
+            <option value="">Zgjidh pagesën</option>
+            <option>Para në dorë</option>
+            <option>Pagesë në dyqan</option>
+          </select>
+        </div>
+
+          <button type="submit" class="btn">Përfundo porosinë</button>
+        </form>
+      </div>
+      <aside class="order-summary">
+        <h2>Përmbledhja</h2>
+        <ul id="order-list"></ul>
+        <p class="order-total">Gjithsej <strong id="order-total"></strong></p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="logo">VERDE</p>
+    <p>Projekt studentor, Programimi në WWW 2026. Dyqani është imagjinar dhe asgjë nuk shitet.</p>
+  </footer>
+
+</body>
+</html>
