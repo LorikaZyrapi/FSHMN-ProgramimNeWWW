@@ -1,4 +1,4 @@
-# VERDE: Platforme E-commerce 
+# VERDE: Platformë E-commerce
 
 Projekti përfundimtar, Programimi në WWW 2026.
 
@@ -11,7 +11,7 @@ VERDE është një biznes i vogël imagjinar që paraqet veshje dhe aksesorë n�
 **Autorët:**
 
 - Lorika Zyrapi
-- [PLOTËSO: emri i partnerit]
+- Liberta Gashi
 
 ## Si hapet projekti
 
