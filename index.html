@@ -4,57 +4,83 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VERDE | Ballina</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
 </head>
 <body>
 
   <header class="site-header">
     <a class="logo" href="index.html">VERDE</a>
     <nav class="site-nav" aria-label="Menuja kryesore">
-      <a class="active" href="index.html" aria-current="page">Ballina</a>
+      <a href="index.html" class="active" aria-current="page">Ballina</a>
       <a href="katalogu.html">Katalogu</a>
       <a href="kontakti.html">Kontakti</a>
     </nav>
+    <div class="site-tools">
+      <a class="tool" href="hyrja.html" id="profile-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg>
+        <span id="profile-text">Hyr</span>
+      </a>
+      <a class="tool" href="profili.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>
+        <span class="visually-hidden">Të preferuarat</span>
+        <span class="badge" id="fav-count">0</span>
+      </a>
+      <a class="tool" href="shporta.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
+        <span class="visually-hidden">Shporta</span>
+        <span class="badge" id="cart-count">0</span>
+      </a>
+    </div>
   </header>
 
   <main>
     <section class="hero">
+      <img src="images/hero-pylli.jpg" alt="Grua me xhaketë të gjelbër dhe çantë lëkure në një pyll me pisha">
       <div class="hero-text">
-        <p class="eyebrow">Modë e ngadaltë</p>
-        <h1>Vishu <em>butë</em>, ruaje gjatë.</h1>
-        <p>VERDE është një dyqan i vogël imagjinar me veshje dhe aksesorë në ngjyrat e tokës. Pak copa, të zgjedhura me kujdes, që nuk dalin nga moda pas një sezoni.</p>
-        <a class="btn" href="katalogu.html">Shiko katalogun</a>
+        <h1>Pak rroba, për shumë vite.</h1>
+        <p>Veshje dhe aksesorë në ngjyrat e pyllit, të argjilës dhe të lirit.</p>
+        <a class="btn btn-light" href="katalogu.html">Shiko katalogun</a>
       </div>
-      <div class="mirror">
-        <img src="images/ballina-pylli.jpg" alt="Grua me xhaketë të gjelbër dhe çantë lëkure në një pyll me pisha">
+    </section>
+
+    <section class="wrap">
+      <h2>Tri copa për të filluar</h2>
+      <div class="arcade">
+        <a class="arch-link" href="katalogu.html#kardigani-rera">
+          <img src="images/kardigani-rera.jpg" alt="Kardigan i gjatë bezhë me rrip dhe dy xhepa">
+          <span>Kardigani Rëra</span>
+        </a>
+        <a class="arch-link" href="katalogu.html#kostumi-argjila">
+          <img src="images/kostumi-argjila.jpg" alt="Grua me xhaketë dhe fund në ngjyrë terrakote">
+          <span>Kostumi Argjila</span>
+        </a>
+        <a class="arch-link" href="katalogu.html#canta-hije">
+          <img src="images/canta-hije.jpg" alt="Çantë dore prej lëkure në të gjelbër të errët">
+          <span>Çanta Hije</span>
+        </a>
       </div>
     </section>
 
     <section class="about">
-      <img class="about-image" src="images/atelieja-sera.jpg" alt="Kardigan i gjatë bezhë i varur në një serrë plot bimë">
-      <div>
-        <h2>Pse modë e ngadaltë?</h2>
-        <p>Shumë rroba blihen shpejt dhe harrohen shpejt. Ne besojmë te garderoba e vogël: më pak blerje, më shumë përdorim.</p>
-        <h3>Çfarë na udhëheq</h3>
-        <ul class="values">
-          <li>Materiale natyrale si leshi, liri dhe lëkura.</li>
-          <li>Ngjyra toke që kombinohen lehtë me njëra-tjetrën.</li>
-          <li>Prodhim në sasi të vogla, pa mbetje të panevojshme.</li>
+      <img src="images/atelieja-sera.jpg" alt="Kardigan i gjatë bezhë i varur në një serrë plot bimë">
+      <div class="about-text">
+        <h2>Blej më rrallë, vish më shpesh</h2>
+        <p>Një garderobë e vogël mjafton kur copat shkojnë mirë me njëra-tjetrën. Prandaj zgjedhim:</p>
+        <ul>
+          <li>materiale natyrale si leshi, liri dhe lëkura</li>
+          <li>ngjyra toke që kombinohen lehtë</li>
+          <li>sasi të vogla, që të mos mbetet asgjë tepër</li>
         </ul>
+        <a class="btn btn-light" href="kontakti.html">Na pyet diçka</a>
       </div>
-    </section>
-
-    <section class="invite">
-      <h2>Ke një pyetje?</h2>
-      <p>Na trego çfarë kërkon dhe të ndihmojmë ta gjesh copën e duhur.</p>
-      <a class="btn btn-outline" href="kontakti.html">Na kontakto</a>
     </section>
   </main>
 
   <footer class="site-footer">
     <p class="logo">VERDE</p>
-    <p>Projekt studentor, Programimi në WWW 2026. Biznesi është imagjinar.</p>
+    <p>Projekt studentor, Programimi në WWW 2026. Dyqani është imagjinar dhe asgjë nuk shitet.</p>
   </footer>
 
 </body>

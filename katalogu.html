@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VERDE | Katalogu</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
+  <script src="js/katalogu.js" defer></script>
 </head>
 <body>
 
@@ -14,99 +15,133 @@
     <a class="logo" href="index.html">VERDE</a>
     <nav class="site-nav" aria-label="Menuja kryesore">
       <a href="index.html">Ballina</a>
-      <a class="active" href="katalogu.html" aria-current="page">Katalogu</a>
+      <a href="katalogu.html" class="active" aria-current="page">Katalogu</a>
       <a href="kontakti.html">Kontakti</a>
     </nav>
+    <div class="site-tools">
+      <a class="tool" href="hyrja.html" id="profile-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg>
+        <span id="profile-text">Hyr</span>
+      </a>
+      <a class="tool" href="profili.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>
+        <span class="visually-hidden">Të preferuarat</span>
+        <span class="badge" id="fav-count">0</span>
+      </a>
+      <a class="tool" href="shporta.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
+        <span class="visually-hidden">Shporta</span>
+        <span class="badge" id="cart-count">0</span>
+      </a>
+    </div>
   </header>
 
   <main>
-    <section class="page-intro">
-      <p class="eyebrow">Katalogu</p>
-      <h1>Pak gjëra, të zgjedhura me <em>kujdes</em>.</h1>
-      <p>Kërko një copë sipas titullit ose ruaj ato që të pëlqejnë te të preferuarat.</p>
+    <section class="wrap page-top">
+      <h1>Katalogu</h1>
+      <p>Prek zemrën për ta ruajtur një copë në profilin tënd.</p>
     </section>
 
-    <section>
-      <h2>Koleksioni</h2>
+    <section class="wrap">
+      <h2 class="visually-hidden">Produktet</h2>
 
       <div class="toolbar">
-        <div class="field search-field">
+        <div class="field">
           <label for="search">Kërko sipas titullit</label>
           <input type="search" id="search" name="search" placeholder="p.sh. çanta">
         </div>
         <button type="button" class="btn btn-outline" id="show-all">Shfaq të gjitha</button>
-        <a class="fav-link" href="#favorites">Të preferuarat (<span id="fav-count">0</span>)</a>
       </div>
 
       <p id="no-results" class="message" role="status" hidden>Nuk u gjet asnjë produkt me këtë titull. Provo një fjalë tjetër ose shfaqi të gjitha.</p>
 
       <div class="cards">
-        <article class="card">
-          <img src="images/xhaketa-pylli.jpg" alt="Xhaketë leshi e gjelbër me kopsa të arta">
-          <p class="category">Veshje</p>
+        <article class="card" id="xhaketa-pylli" data-price="210">
+          <div class="card-image">
+            <img src="images/xhaketa-pylli.jpg" alt="Xhaketë leshi e gjelbër me kopsa të arta">
+            <button type="button" class="fav-btn" aria-label="Të preferuarat: Xhaketa Pylli" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>
+            </button>
+          </div>
           <h3>Xhaketa Pylli</h3>
-          <p>Xhaketë leshi me jakë të ngritur dhe kopsa të arta, për ditët e freskëta.</p>
-          <p class="price">210 €</p>
-          <button type="button" class="btn btn-outline fav-btn">Shto te të preferuarat</button>
+          <p>Xhaketë leshi me jakë të ngritur, për ditët e freskëta.</p>
+          <p class="card-info"><span>Veshje</span> <strong>210 €</strong></p>
+          <button type="button" class="btn btn-outline cart-btn">Shto në shportë</button>
         </article>
 
-        <article class="card">
-          <img src="images/kostumi-argjila.jpg" alt="Grua me xhaketë dhe fund në ngjyrë terrakote">
-          <p class="category">Veshje</p>
+        <article class="card" id="kostumi-argjila" data-price="240">
+          <div class="card-image">
+            <img src="images/kostumi-argjila.jpg" alt="Grua me xhaketë dhe fund në ngjyrë terrakote">
+            <button type="button" class="fav-btn" aria-label="Të preferuarat: Kostumi Argjila" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>
+            </button>
+          </div>
           <h3>Kostumi Argjila</h3>
-          <p>Xhaketë me rrip dhe fund me pala në ngjyrën e argjilës së pjekur.</p>
-          <p class="price">240 €</p>
-          <button type="button" class="btn btn-outline fav-btn">Shto te të preferuarat</button>
+          <p>Xhaketë me rrip dhe fund me pala në ngjyrën e argjilës.</p>
+          <p class="card-info"><span>Veshje</span> <strong>240 €</strong></p>
+          <button type="button" class="btn btn-outline cart-btn">Shto në shportë</button>
         </article>
 
-        <article class="card">
-          <img src="images/kardigani-rera.jpg" alt="Kardigan i gjatë bezhë me rrip dhe dy xhepa">
-          <p class="category">Trikotazh</p>
+        <article class="card" id="kardigani-rera" data-price="145">
+          <div class="card-image">
+            <img src="images/kardigani-rera.jpg" alt="Kardigan i gjatë bezhë me rrip dhe dy xhepa">
+            <button type="button" class="fav-btn" aria-label="Të preferuarat: Kardigani Rëra" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>
+            </button>
+          </div>
           <h3>Kardigani Rëra</h3>
-          <p>Kardigan i gjatë i thurur, me rrip në bel dhe dy xhepa të thellë.</p>
-          <p class="price">145 €</p>
-          <button type="button" class="btn btn-outline fav-btn">Shto te të preferuarat</button>
+          <p>I gjatë, i thurur, me rrip në bel dhe dy xhepa të thellë.</p>
+          <p class="card-info"><span>Trikotazh</span> <strong>145 €</strong></p>
+          <button type="button" class="btn btn-outline cart-btn">Shto në shportë</button>
         </article>
 
-        <article class="card">
-          <img src="images/canta-hije.jpg" alt="Çantë dore prej lëkure në të gjelbër të errët">
-          <p class="category">Aksesorë</p>
+        <article class="card" id="canta-hije" data-price="190">
+          <div class="card-image">
+            <img src="images/canta-hije.jpg" alt="Çantë dore prej lëkure në të gjelbër të errët">
+            <button type="button" class="fav-btn" aria-label="Të preferuarat: Çanta Hije" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>
+            </button>
+          </div>
           <h3>Çanta Hije</h3>
-          <p>Çantë dore prej lëkure në të gjelbër të errët, mjaft e madhe për një libër.</p>
-          <p class="price">190 €</p>
-          <button type="button" class="btn btn-outline fav-btn">Shto te të preferuarat</button>
+          <p>Çantë lëkure, mjaft e madhe për një libër dhe një shall.</p>
+          <p class="card-info"><span>Aksesorë</span> <strong>190 €</strong></p>
+          <button type="button" class="btn btn-outline cart-btn">Shto në shportë</button>
         </article>
 
-        <article class="card">
-          <img src="images/seti-livadhi.jpg" alt="Byzylykë të endur dhe vathë me gurë të gjelbër mbi pëlhurë liri">
-          <p class="category">Bizhuteri</p>
+        <article class="card" id="seti-livadhi" data-price="76">
+          <div class="card-image">
+            <img src="images/seti-livadhi.jpg" alt="Byzylykë të endur dhe vathë me gurë të gjelbër mbi pëlhurë liri">
+            <button type="button" class="fav-btn" aria-label="Të preferuarat: Seti Livadhi" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>
+            </button>
+          </div>
           <h3>Seti Livadhi</h3>
-          <p>Byzylykë të endur në tone natyrale, të shoqëruar me një palë vathë.</p>
-          <p class="price">76 €</p>
-          <button type="button" class="btn btn-outline fav-btn">Shto te të preferuarat</button>
+          <p>Byzylykë të endur, të shoqëruar me një palë vathë.</p>
+          <p class="card-info"><span>Bizhuteri</span> <strong>76 €</strong></p>
+          <button type="button" class="btn btn-outline cart-btn">Shto në shportë</button>
         </article>
 
-        <article class="card">
-          <img src="images/varesja-gur.jpg" alt="Varëse me zinxhir të artë dhe gurë të gjelbër">
-          <p class="category">Bizhuteri</p>
+        <article class="card" id="varesja-gur" data-price="54">
+          <div class="card-image">
+            <img src="images/varesja-gur.jpg" alt="Varëse me zinxhir të artë dhe gurë të gjelbër">
+            <button type="button" class="fav-btn" aria-label="Të preferuarat: Varësja Gur i Gjelbër" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>
+            </button>
+          </div>
           <h3>Varësja Gur i Gjelbër</h3>
-          <p>Zinxhir i hollë në ngjyrë ari me një rresht gurësh të gjelbër.</p>
-          <p class="price">54 €</p>
-          <button type="button" class="btn btn-outline fav-btn">Shto te të preferuarat</button>
+          <p>Zinxhir i hollë me një rresht gurësh të gjelbër.</p>
+          <p class="card-info"><span>Bizhuteri</span> <strong>54 €</strong></p>
+          <button type="button" class="btn btn-outline cart-btn">Shto në shportë</button>
         </article>
       </div>
     </section>
 
-    <section class="favorites" id="favorites">
-      <h2>Të preferuarat e mia</h2>
-      <p id="fav-empty">Ende nuk ke shtuar asnjë produkt.</p>
-      <ul id="fav-list"></ul>
-    </section>
+    <p id="notice" class="notice" role="status" hidden></p>
   </main>
 
   <footer class="site-footer">
     <p class="logo">VERDE</p>
-    <p>Projekt studentor, Programimi në WWW 2026. Biznesi është imagjinar.</p>
+    <p>Projekt studentor, Programimi në WWW 2026. Dyqani është imagjinar dhe asgjë nuk shitet.</p>
   </footer>
 
 </body>

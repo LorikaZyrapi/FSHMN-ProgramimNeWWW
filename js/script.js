@@ -1,165 +1,162 @@
-// Ky skedar përdoret nga katalogu.html dhe kontakti.html.
-// Me "if" kontrollojmë cila faqe është hapur, sepse elementet nuk janë në të dyja.
+// Funksionet e përbashkëta. Ky skedar ngarkohet i pari në çdo faqe.
+// Të dhënat ruhen vetëm në shfletues, me localStorage.
 
-const searchInput = document.getElementById("search");
-const contactForm = document.getElementById("contact-form");
-
-if (searchInput) {
-  setupSearch();
-  setupFavorites();
-}
-
-if (contactForm) {
-  setupForm();
-}
+const MAX_QUANTITY = 10;
 
 
-// ---------- A. Kërkimi sipas titullit ----------
+// ---------- Ruajtja ----------
 
-// Kthen tekstin në shkronja të vogla dhe pa ë/ç,
-// që "canta" ta gjejë edhe "Çanta".
-function simplify(text) {
-  return text.trim().toLowerCase().replaceAll("ë", "e").replaceAll("ç", "c");
-}
-
-function setupSearch() {
-  const cards = document.querySelectorAll(".card");
-  const noResults = document.getElementById("no-results");
-  const showAllButton = document.getElementById("show-all");
-
-  function filterCards() {
-    const searchText = simplify(searchInput.value);
-    let visibleCount = 0;
-
-    cards.forEach(function (card) {
-      const title = simplify(card.querySelector("h3").textContent);
-      const matches = title.includes(searchText);
-
-      card.hidden = !matches;
-      if (matches) {
-        visibleCount++;
-      }
-    });
-
-    // Mesazhi fshihet kur ka të paktën një rezultat.
-    noResults.hidden = visibleCount > 0;
+// Lexon një vlerë. Nëse nuk ekziston, kthen "fallback".
+function loadData(key, fallback) {
+  try {
+    const text = localStorage.getItem(key);
+    return text === null ? fallback : JSON.parse(text);
+  } catch (error) {
+    return fallback;
   }
+}
 
-  searchInput.addEventListener("input", filterCards);
+function saveData(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (error) {
+    console.warn("Shfletuesi nuk e lejon ruajtjen.", error);
+  }
+  updateHeader();
+}
 
-  showAllButton.addEventListener("click", function () {
-    searchInput.value = "";
-    filterCards();
+function getUser() { return loadData("verde-user", null); }
+function getFavorites() { return loadData("verde-favorites", []); }
+function getCart() { return loadData("verde-cart", []); }
+
+
+// ---------- Header-i ----------
+
+function updateHeader() {
+  document.getElementById("fav-count").textContent = getFavorites().length;
+
+  let count = 0;
+  getCart().forEach(function (item) {
+    count += item.quantity;
   });
+  document.getElementById("cart-count").textContent = count;
+
+  if (getUser() !== null) {
+    document.getElementById("profile-link").href = "profili.html";
+    document.getElementById("profile-text").textContent = "Profili";
+  }
 }
 
 
-// ---------- B. Formulari i kontaktit ----------
+// ---------- Të preferuarat dhe shporta ----------
+// Një produkt ka këtë formë: { title, price, image }
 
-function setupForm() {
-  const nameInput = document.getElementById("name");
-  const messageInput = document.getElementById("message");
-  const confirmation = document.getElementById("confirmation");
-
-  // Shfaq gabimin poshtë fushës. Teksti bosh do të thotë "nuk ka gabim".
-  function showError(input, text) {
-    document.getElementById(input.id + "-error").textContent = text;
-    input.classList.toggle("invalid", text !== "");
-  }
-
-  contactForm.addEventListener("submit", function (event) {
-    event.preventDefault(); // ndalon dërgimin real
-    confirmation.hidden = true;
-
-    const name = nameInput.value.trim();
-    const message = messageInput.value.trim();
-
-    const nameError = name.length < 3 ? "Emri duhet të ketë të paktën 3 karaktere." : "";
-    const messageError = message.length < 10 ? "Mesazhi duhet të ketë të paktën 10 karaktere." : "";
-
-    showError(nameInput, nameError);
-    showError(messageInput, messageError);
-
-    if (nameError !== "") {
-      nameInput.focus();
-      return;
-    }
-    if (messageError !== "") {
-      messageInput.focus();
-      return;
-    }
-
-    const email = document.getElementById("email").value;
-    const topic = document.getElementById("topic").value;
-
-    confirmation.textContent =
-      "Faleminderit, " + name + "! Arsyeja: " + topic + ". Email: " + email + ". " +
-      "Ky është vetëm demonstrim: mesazhi nuk u dërgua dhe nuk u ruajt askund.";
-    confirmation.hidden = false;
-    contactForm.reset();
+// Shton produktin nëse mungon, e heq nëse është tashmë në listë.
+function toggleFavorite(product) {
+  let favorites = getFavorites();
+  const exists = favorites.some(function (item) {
+    return item.title === product.title;
   });
+
+  if (exists) {
+    favorites = favorites.filter(function (item) {
+      return item.title !== product.title;
+    });
+  } else {
+    favorites.push(product);
+  }
+  saveData("verde-favorites", favorites);
 }
 
-
-// ---------- C. Lista e të preferuarave ----------
-
-function setupFavorites() {
-  const cards = document.querySelectorAll(".card");
-  const list = document.getElementById("fav-list");
-  const count = document.getElementById("fav-count");
-  const emptyMessage = document.getElementById("fav-empty");
-
-  let favorites = []; // titujt e produkteve të ruajtura
-
-  // Shton titullin nëse mungon, e heq nëse është tashmë në listë.
-  function toggleFavorite(title) {
-    if (favorites.includes(title)) {
-      favorites = favorites.filter(function (item) {
-        return item !== title;
-      });
-    } else {
-      favorites.push(title);
-    }
-    showFavorites();
-  }
-
-  // Rifreskon numëruesin, listën dhe butonat sipas vargut "favorites".
-  function showFavorites() {
-    count.textContent = favorites.length;
-    emptyMessage.hidden = favorites.length > 0;
-    list.innerHTML = "";
-
-    favorites.forEach(function (title) {
-      const item = document.createElement("li");
-      item.textContent = title;
-
-      const removeButton = document.createElement("button");
-      removeButton.type = "button";
-      removeButton.className = "btn btn-outline";
-      removeButton.textContent = "Hiqe";
-      removeButton.setAttribute("aria-label", "Hiqe " + title);
-      removeButton.addEventListener("click", function () {
-        toggleFavorite(title);
-      });
-
-      item.appendChild(removeButton);
-      list.appendChild(item);
-    });
-
-    cards.forEach(function (card) {
-      const title = card.querySelector("h3").textContent;
-      const button = card.querySelector(".fav-btn");
-      const isFavorite = favorites.includes(title);
-
-      button.textContent = isFavorite ? "Hiqe nga të preferuarat" : "Shto te të preferuarat";
-      button.classList.toggle("selected", isFavorite);
-    });
-  }
-
-  cards.forEach(function (card) {
-    const title = card.querySelector("h3").textContent;
-    card.querySelector(".fav-btn").addEventListener("click", function () {
-      toggleFavorite(title);
-    });
+function addToCart(product) {
+  const cart = getCart();
+  const existing = cart.find(function (item) {
+    return item.title === product.title;
   });
+
+  if (existing === undefined) {
+    cart.push({ title: product.title, price: product.price, image: product.image, quantity: 1 });
+  } else if (existing.quantity < MAX_QUANTITY) {
+    existing.quantity++;
+  } else {
+    showNotice("Mund të shtosh më së shumti " + MAX_QUANTITY + " copë: " + product.title + ".");
+    return;
+  }
+
+  saveData("verde-cart", cart);
+  showNotice("U shtua në shportë: " + product.title + ".");
 }
+
+function getTotal(cart) {
+  let total = 0;
+  cart.forEach(function (item) {
+    total += item.price * item.quantity;
+  });
+  return total;
+}
+
+
+// ---------- Ndihmës për faqen ----------
+
+let noticeTimer;
+
+// Shfaq një njoftim të shkurtër në fund të ekranit.
+function showNotice(text) {
+  const notice = document.getElementById("notice");
+  notice.textContent = text;
+  notice.hidden = false;
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(function () {
+    notice.hidden = true;
+  }, 3000);
+}
+
+function makeElement(tag, text) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  return element;
+}
+
+// "label" lexohet nga lexuesit e ekranit, p.sh. "Hiqe Çanta Hije".
+function makeButton(text, label, onClick) {
+  const button = makeElement("button", text);
+  button.type = "button";
+  button.className = "small-btn";
+  button.setAttribute("aria-label", label);
+  button.addEventListener("click", onClick);
+  return button;
+}
+
+// Krijon një rresht me foto, titull dhe çmim, për profilin dhe shportën.
+function makeRow(product) {
+  const row = document.createElement("li");
+  const image = document.createElement("img");
+  image.src = product.image;
+  image.alt = "";
+  row.append(image, makeElement("h3", product.title), makeElement("p", product.price + " €"));
+  return row;
+}
+
+
+// ---------- Ndihmës për formularët ----------
+
+// Shfaq gabimin poshtë fushës. Teksti bosh do të thotë "nuk ka gabim".
+function showError(input, text) {
+  document.getElementById(input.id + "-error").textContent = text;
+  input.classList.toggle("invalid", text !== "");
+}
+
+// Kontrollon gjatësinë pas trim(). Kthen true kur fusha është në rregull.
+function checkLength(input, min, errorText) {
+  const isValid = input.value.trim().length >= min;
+  showError(input, isValid ? "" : errorText);
+  return isValid;
+}
+
+// E çon përdoruesin te fusha e parë me gabim.
+function focusFirstError(form) {
+  form.querySelector(".invalid").focus();
+}
+
+
+updateHeader();
