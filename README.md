@@ -1,85 +1,85 @@
-# VERDE: Platformë E-commerce
+# VERDE: a small slow-fashion shop
 
-Projekti përfundimtar, Programimi në WWW 2026.
+Final project, Programimi në WWW 2026.
 
-> Pjesët me **[PLOTËSO]** duhet të plotësohen nga grupi para dorëzimit. Pastaj fshijeni këtë rresht.
+> The parts marked **[FILL IN]** must be completed by the group before submission. Then delete this line.
 
-## Tema dhe qëllimi
+## Topic and purpose
 
-VERDE është një biznes i vogël imagjinar që paraqet veshje dhe aksesorë në ngjyrat e tokës. Website-i i ndihmon vizitorët të njohin idenë e dyqanit, të kërkojnë produkte, të ruajnë të preferuarat në profil dhe të provojnë shportën, porosinë dhe formularin e kontaktit. Hyrja dhe porosia janë vetëm demonstrim.
+VERDE is a small imaginary business that presents clothing and accessories in earth tones. Visitors can learn about the shop, search for pieces, save favorites to their profile and try the cart, checkout and contact form. The login and checkout are demonstrations only.
 
-**Autorët:**
+**Authors:**
 
 - Lorika Zyrapi
 - Liberta Gashi
 
-## Si hapet projekti
+## How to open the project
 
-1. Shkarkoni ose klononi repository-n.
-2. Hapeni `index.html` në shfletues (Chrome, Firefox ose Edge).
+1. Download or clone the repository.
+2. Open `index.html` in a browser (Chrome, Brave, Firefox or Edge).
 
-Nuk duhet instalim apo server. Fontet ngarkohen nga Google Fonts; pa internet përdoren Georgia dhe Arial.
+No installation or server is needed. The fonts load from Google Fonts; without internet, Georgia and Arial are used.
 
-## Struktura
+## Structure
 
 ```text
 ProgramimiNeWWW2026_GrVerde/
-├── index.html       ballina
-├── katalogu.html    kërkimi, produktet, zemrat
-├── kontakti.html    formulari i kontaktit
-├── hyrja.html       hyrja (demonstrim)
-├── profili.html     të preferuarat
-├── shporta.html     sasitë dhe totali
-├── porosia.html     dërgesa dhe përmbledhja
+├── index.html       home page
+├── shop.html        search, products, hearts
+├── contact.html     contact form
+├── login.html       login (demonstration)
+├── profile.html     wishlist
+├── cart.html        quantities and total
+├── checkout.html    delivery and summary
 ├── css/style.css
 ├── js/
-│   ├── script.js    funksionet e përbashkëta
-│   ├── katalogu.js
-│   ├── kontakti.js
-│   ├── hyrja.js
-│   ├── profili.js
-│   ├── shporta.js
-│   └── porosia.js
+│   ├── script.js    shared functions
+│   ├── shop.js
+│   ├── contact.js
+│   ├── login.js
+│   ├── profile.js
+│   ├── cart.js
+│   └── checkout.js
 ├── images/
 └── README.md
 ```
 
-## Funksionalitetet JavaScript
+## JavaScript features
 
-**A. Kërkimi (`filterCards` te `katalogu.js`)**: gjatë shkrimit krahasohet teksti me titullin e secilës kartelë. Kartelat që nuk përputhen fshihen. Kur nuk ka rezultate shfaqet një mesazh, ndërsa butoni "Shfaq të gjitha" i rikthen kartelat. Kërkimi punon edhe pa ë dhe ç.
+**A. Search (`filterCards` in `shop.js`)**: while typing, the text is compared with the title of each card. Cards that don't match are hidden. A message appears when there are no results, and the "Show all" button brings every card back.
 
-**B. Formulari (`kontakti.js`, me `checkLength` te `script.js`)**: përveç validimit të HTML-së, kontrollohet që emri të ketë së paku 3 karaktere dhe mesazhi së paku 10, pas `trim()`. Gabimet shfaqen poshtë fushës. Dërgimi ndalohet me `preventDefault()` dhe në faqe shfaqet një përmbledhje që tregon se është vetëm demonstrim.
+**B. Form (`contact.js`, with `checkLength` in `script.js`)**: besides the HTML validation, the name must have at least 3 characters and the message at least 10, after `trim()`. Errors appear under the field. The real submit is stopped with `preventDefault()`, and the page shows a summary that says it is only a demonstration.
 
-**C. Të preferuarat (`toggleFavorite` te `script.js`, `showFavorites` te `profili.js`)**: zemra te kartela e shton ose e heq produktin dhe numëruesi në header përditësohet. Lista shihet në profil, ku produktet mund të hiqen.
+**C. Wishlist (`toggleWishlist` in `script.js`, `showWishlist` in `profile.js`)**: the heart on a card adds or removes the product, and the counter in the header updates. The list is shown in the profile, where products can be removed.
 
-**Shtesë jashtë kërkesave:** hyrja, shporta dhe porosia. Emri, emaili, të preferuarat dhe shporta ruhen vetëm në shfletues me `localStorage`. Fjalëkalimi nuk kontrollohet dhe nuk ruhet. Nuk ka pagesa reale.
+**Extras beyond the requirements:** login, cart and checkout. The name, email, wishlist and cart are saved only in the browser with `localStorage`. The password is not checked or saved. There are no real payments.
 
-## Ndarja e punës
+## Division of work
 
-| Autori | Puna | Commit-et |
+| Author | Work | Commits |
 |---|---|---|
-| Lorika Zyrapi | [PLOTËSO] | [PLOTËSO: SHA] |
-| Liberta Gashi | [PLOTËSO] | [PLOTËSO: SHA] |
-| Së bashku | [PLOTËSO] | [PLOTËSO: SHA] |
+| Lorika Zyrapi | [FILL IN] | [FILL IN: SHA] |
+| Liberta Gashi | [FILL IN] | [FILL IN: SHA] |
+| Together | [FILL IN] | [FILL IN: SHA] |
 
-## Burimet
+## Sources
 
-**Imazhet:** të gjitha janë prerë nga katër imazhe të gjeneruara me AI, me mjetin [PLOTËSO: konfirmoni mjetin, p.sh. Google Gemini]. Skedarët origjinalë përmbajnë shënim origjine (C2PA) nga Google. Licenca/kushtet: [PLOTËSO: kushtet e përdorimit të mjetit].
+**Images:** all of them are cropped from four AI-generated images, made with [FILL IN: confirm the tool, e.g. Google Gemini]. The original files contain an origin record (C2PA) from Google. License/terms: [FILL IN: the tool's terms of use].
 
-| Imazhi origjinal | Skedarët në projekt |
+| Original image | Files in the project |
 |---|---|
-| Gruaja në pyll | `hero-pylli.jpg`, `ballina-pylli.jpg`, `xhaketa-pylli.jpg`, `canta-hije.jpg` |
-| Kardigani në serrë | `atelieja-sera.jpg`, `kardigani-rera.jpg` |
-| Kostumi në ngjyrë terrakote | `kostumi-argjila.jpg` |
-| Bizhuteritë mbi liri | `seti-livadhi.jpg`, `varesja-gur.jpg` |
+| Woman in the forest | `verdant-portrait.jpg`, `verdant-jacket.jpg`, `forest-bag.jpg` |
+| Robe in the greenhouse | `sand-robe.jpg` |
+| Terracotta outfit | `clay-suit.jpg` |
+| Jewellery on linen | `oak-fay.jpg`, `oak-fay-set.jpg`, `green-stone-pendant.jpg` |
 
-**Dizajni:** emri, ngjyrat, fontet dhe motivi oval janë përshtatur nga projekti i mëparshëm i Lorika Zyrapit, [Verde](https://github.com/Lorika04/Verde) (React dhe Laravel). Kodi i këtij projekti është shkruar nga fillimi në HTML, CSS dhe JavaScript.
+**Design:** the name, colors, fonts, home page sections and part of the text are adapted from Lorika Zyrapi's earlier project, [Verde](https://github.com/Lorika04/Verde) (React and Laravel). The code of this project was written from scratch in HTML, CSS and JavaScript, with some CSS values taken from Verde.
 
-**Fontet:** Cormorant Garamond dhe Jost nga Google Fonts (SIL Open Font License).
+**Fonts:** Cormorant Garamond and Jost from Google Fonts (SIL Open Font License).
 
-## Përdorimi i AI-së
+## Use of AI
 
-- **Mjeti:** Claude (Anthropic).
-- **Ku është përdorur:** HTML-ja, CSS-ja, JavaScript-i (përfshirë hyrjen, profilin, shportën dhe porosinë), tekstet dhe ky README; prerja e imazheve. Edhe projekti i mëparshëm Verde është ndërtuar me ndihmën e Claude Code.
-- **Imazhet:** të gjeneruara me AI (shih Burimet).
-- **Çfarë kemi verifikuar ose ndryshuar ne:** [PLOTËSO: shkruani vetëm atë që keni bërë vërtet, p.sh. testimin në 360 px dhe 1000 px, ndryshimet në tekste ose kod]
+- **Tool:** Claude (Anthropic).
+- **Where it was used:** the HTML, CSS, JavaScript (including the login, profile, cart and checkout), the text and this README; cropping the images. The earlier Verde project was also built with the help of Claude Code.
+- **Images:** AI-generated (see Sources).
+- **What we checked or changed ourselves:** [FILL IN: write only what you really did, e.g. testing at 360 px and 1000 px, changes to text or code]
